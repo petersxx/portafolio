@@ -47,7 +47,7 @@ secciones, en este orden:
     foco y queda como rejilla quieta con "reducir movimiento".
   - Precios: 3 planes (Básico, Standard recomendado, Business)
     con setup único + cuota mensual en guaraníes: Básico Gs.
-    350.000 + 149.000/mes (solo landing page, dominio incluido),
+    350.000 + 89.000/mes (solo landing page, dominio incluido),
     Standard Gs. 700.000 + 249.000/mes y Business a medida. Cada uno con descripción y
     lista de lo incluido. "Elegir Básico" y "Pedir cotización"
     abren planes.html en ese plan; "Elegir Standard" abre
@@ -1062,3 +1062,6 @@ con fecha, qué se hizo y qué archivos se tocaron.
 ================================================================
  Fin del documento
 ================================================================
+
+  [2026-12-07] Básico baja a Gs. 89.000/mes (pago inicial sigue en 350.000).
+    Sitio rediseñado con el manual de marca v2.0; WhatsApp 0987 327 491.
