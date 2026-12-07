@@ -1,6 +1,6 @@
 // Lo que comparten todas las páginas: menú, apariciones con el scroll y el año del footer.
 // Número de WhatsApp que recibe los mensajes del formulario (con código de país, sin + ni espacios).
-const WHATSAPP_NUMBER = "595991230966";
+const WHATSAPP_NUMBER = "595987327491";
 
 const root = document.documentElement;
 const navToggle = document.getElementById("navToggle");
