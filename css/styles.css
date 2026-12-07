@@ -921,9 +921,9 @@ a.cta-bar:hover { transform: translateY(-3px); }
   .marquee-track, .carousel-track, .panel-demo-caret { animation: none; }
   .carousel-projects { -webkit-mask-image: none; mask-image: none; }
   .carousel-projects .carousel-track { width: auto; animation: none; }
-  .carousel-projects .carousel-group { flex-wrap: wrap; padding-right: 0; }
+  .carousel-projects .carousel-group { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); padding-right: 0; }
   .carousel-projects .carousel-group[aria-hidden] { display: none; }
-  .carousel-projects .project-card { flex: 1 1 260px; width: auto; }
+  .carousel-projects .project-card { width: auto; }
   .services-stage { height: auto; }
   .services-sticky { position: static; height: auto; }
   .services-viewport { overflow: visible; }
