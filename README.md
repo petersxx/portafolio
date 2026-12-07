@@ -15,11 +15,12 @@ portafolio/
 ├── index.html      # Página principal
 ├── planes.html     # Detalle de cada plan (Básico, Standard, Business)
 ├── standard.html   # Página propia del plan Standard
+├── mainstore.html  # Página completa de mainstore (tienda + panel, Gs. 89.000/mes)
 ├── css/styles.css  # Estilos
 ├── js/common.js    # Compartido por las dos páginas (tema, menú, apariciones, WhatsApp)
 ├── js/main.js      # Solo index.html (menú activo, Servicios con scroll, formulario)
 ├── assets/brand/   # Isotipo y logo del manual de marca
-└── assets/img/     # Imagen para compartir (og-image.jpg) y captura de ejemplo del Standard
+└── assets/img/     # Imagen para compartir (og-image.jpg), captura del Standard y capturas reales del panel en mainstore/ (sacadas de mainstore-demo.vercel.app)
 ```
 
 ## Ver en local

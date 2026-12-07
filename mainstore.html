@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="theme-color" content="#0c0d11" />
+  <title>mainstore · Tu tienda online con panel · Main Technologies</title>
+  <meta name="description" content="mainstore: tu tienda online con panel para pedidos, productos, stock y ventas, por Gs. 89.000 al mes. By Main Technologies." />
+  <link rel="canonical" href="https://maintechnologies.dev/mainstore.html" />
+  <!-- Vista previa al compartir el link (WhatsApp, redes, Slack, etc.). -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Main Technologies" />
+  <meta property="og:locale" content="es_PY" />
+  <meta property="og:url" content="https://maintechnologies.dev/mainstore.html" />
+  <meta property="og:title" content="mainstore · Tu tienda online con panel" />
+  <meta property="og:description" content="Tu web, tus pedidos al WhatsApp y un panel para productos, stock y ventas, por Gs. 89.000 al mes." />
+  <meta property="og:image" content="https://maintechnologies.dev/assets/img/og-image.jpg?v=4" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Main Technologies — desarrollo de software" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="mainstore · Tu tienda online con panel" />
+  <meta name="twitter:description" content="Tu web, tus pedidos al WhatsApp y un panel para productos, stock y ventas, por Gs. 89.000 al mes." />
+  <meta name="twitter:image" content="https://maintechnologies.dev/assets/img/og-image.jpg?v=4" />
+  <link rel="icon" href="assets/brand/icono-app.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/brand/icono-app.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=5" />
+  <!-- Marca que hay JS, lo único que habilita a esconder los elementos .reveal hasta que
+       entran en pantalla. Si js/common.js no llega a arrancar, a los 3 s se quita la marca
+       y el contenido se ve igual. Sintaxis ES5 a propósito. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.className += " js";
+      setTimeout(function () {
+        if (!window.revealReady) root.className = root.className.replace(/(^|\s)js(\s|$)/, " ");
+      }, 3000);
+    })();
+  </script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#ff5a36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#ffa53a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+  <div class="bgfx" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="logo"><img src="assets/brand/icono-app.svg" alt="" width="40" height="40">Main Technologies</a>
+      <a href="index.html#contacto" class="btn btn-brasa btn-sm nav-cta">Hablemos</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#inicio">Inicio</a></li>
+        <li><a href="index.html#nosotros">Nosotros</a></li>
+        <li><a href="index.html#servicios">Servicios</a></li>
+        <li><a href="index.html#proyectos">Proyectos</a></li>
+        <li><a href="mainstore.html" class="active" aria-current="page">mainstore</a></li>
+        <li><a href="index.html#precios">Precios</a></li>
+        <li><a href="index.html#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-plan page-ms">
+    <section class="section container ms-hero">
+      <a href="index.html#mainstore" class="back-link reveal">← Volver al inicio</a>
+      <div class="ms-hero-grid">
+        <div class="reveal">
+          <div class="prod-mark"><span class="prod-sq">m</span><div><b>mainstore</b><small>by Main Technologies</small></div></div>
+          <p class="pill"><i></i>Tienda online + panel para tu negocio</p>
+          <h1><span>Tu tienda online,</span> <span class="gr">con su propio panel.</span></h1>
+          <p class="hero-sub">
+            Tu web para vender, los pedidos que te llegan al WhatsApp y un panel para manejar productos,
+            stock y ventas desde el celular. Todo en un solo lugar, por una cuota fija.
+          </p>
+          <div class="hero-actions">
+            <a href="https://wa.me/595987327491" data-wa="Hola, quiero mi mainstore." target="_blank" rel="noopener" class="btn btn-brasa">Quiero mi mainstore</a>
+            <a href="https://mainstore-demo.vercel.app/tutorial" target="_blank" rel="noopener" class="btn btn-ghost">Probar la demo ↗</a>
+          </div>
+        </div>
+        <div class="ms-hero-side reveal">
+          <div class="price-card">
+            <span class="k">mainstore · todo incluido</span>
+            <span class="cur">Gs.</span>
+            <span class="big">89.000</span>
+            <span class="u">por mes</span>
+            <p class="d">Tu web, tus pedidos y tu panel. Sin programar, sin complicaciones.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <p class="eyebrow reveal">El panel</p>
+      <h2 class="section-title reveal"><span>Todo tu negocio,</span> <span class="gr">en una pantalla.</span></h2>
+      <p class="section-sub reveal">Entrás con tu usuario y ves de un vistazo los pedidos del mes, cuánto vendiste, cuántas personas visitaron tu web y tus últimos pedidos.</p>
+      <figure class="shot box reveal">
+        <div class="panel-demo-bar" aria-hidden="true"><span></span><span></span><span></span><p>Panel · Inicio</p></div>
+        <img src="assets/img/mainstore/inicio.webp" alt="Inicio del panel de mainstore: pedidos, monto vendido y visitas de los últimos 30 días y la lista de últimos pedidos" width="1600" height="1000" loading="lazy" decoding="async">
+      </figure>
+      <p class="shot-note reveal">Pantallas reales del panel, con una tienda de ejemplo.</p>
+    </section>
+
+    <section class="section container">
+      <div class="feat-row">
+        <div class="feat-text reveal">
+          <span class="num-tag">01</span>
+          <h2 class="section-title"><span>Tu web,</span> <span class="gr">la editás vos.</span></h2>
+          <p class="section-sub">Elegís una plantilla para tu rubro y la armás a tu gusto. Tocás un texto o una foto en la vista previa y lo cambiás ahí mismo.</p>
+          <ul class="list">
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Plantillas por rubro o desde cero<small>Moda, calzado, perfumería, suplementos y más.</small></span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Bloques que agregás, ordenás y ocultás<small>Portada, categorías, destacados, ofertas, opiniones, preguntas frecuentes y contacto.</small></span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Tus colores, tus letras y tu logo</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Se ve bien en celular y en computadora</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Lista para Google y para compartir<small>Elegís el título, la descripción y la foto que aparece al mandar el link.</small></span></li>
+          </ul>
+        </div>
+        <div class="feat-media reveal">
+          <figure class="shot box">
+            <div class="panel-demo-bar" aria-hidden="true"><span></span><span></span><span></span><p>Panel · Editar mi web</p></div>
+            <img src="assets/img/mainstore/web.webp" alt="Editor de la web: vista previa de la tienda a la izquierda y la lista de bloques de la página a la derecha" width="1600" height="1000" loading="lazy" decoding="async">
+          </figure>
+          <figure class="phone">
+            <img src="assets/img/mainstore/web-celular.webp" alt="La tienda de ejemplo vista desde un celular" width="780" height="1688" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="feat-row is-rev">
+        <div class="feat-text reveal">
+          <span class="num-tag">02</span>
+          <h2 class="section-title"><span>Los pedidos,</span> <span class="gr">todos juntos.</span></h2>
+          <p class="section-sub">Tu cliente arma el carrito y te lo manda por WhatsApp. El pedido queda guardado en tu panel, aunque no termine de mandar el mensaje.</p>
+          <ul class="list">
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Te llegan al WhatsApp y aparecen solos en el panel<small>Con forma de pago, entrega y ciudad.</small></span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Cargás también las ventas del local, de Instagram o de WhatsApp</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Nuevo, confirmado, entregado o cancelado<small>Y el panel te pregunta si cada pedido se concretó.</small></span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Buscás por nombre, RUC, teléfono o número</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Descargás tus pedidos en PDF, Word o Excel</span></li>
+          </ul>
+        </div>
+        <div class="feat-media reveal">
+          <figure class="shot box">
+            <div class="panel-demo-bar" aria-hidden="true"><span></span><span></span><span></span><p>Panel · Pedidos</p></div>
+            <img src="assets/img/mainstore/pedidos.webp" alt="Lista de pedidos con origen, cliente, entrega, forma de pago y total, y el aviso para confirmar si un pedido se concretó" width="1600" height="1000" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="feat-row">
+        <div class="feat-text reveal">
+          <span class="num-tag">03</span>
+          <h2 class="section-title"><span>Productos y stock,</span> <span class="gr">siempre al día.</span></h2>
+          <p class="section-sub">Cargás un producto en un minuto, con fotos, precio y categoría. Cuando confirmás un pedido, el stock se descuenta solo.</p>
+          <ul class="list">
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Talles, colores y versiones<small>Cada una con su precio, su foto y su stock.</small></span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Inventario que se descuenta al confirmar cada venta</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Cargás el costo y ves tu ganancia real</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Mostrás, ocultás o destacás productos con un toque</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Categorías para ordenar tu catálogo</span></li>
+          </ul>
+        </div>
+        <div class="feat-media reveal">
+          <figure class="shot box">
+            <div class="panel-demo-bar" aria-hidden="true"><span></span><span></span><span></span><p>Panel · Productos</p></div>
+            <img src="assets/img/mainstore/productos.webp" alt="Lista de productos con foto, categoría, precio e interruptores de visible, en stock y destacado" width="1600" height="1000" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="feat-row is-rev">
+        <div class="feat-text reveal">
+          <span class="num-tag">04</span>
+          <h2 class="section-title"><span>Tus números,</span> <span class="gr">claros.</span></h2>
+          <p class="section-sub">Sabés cuánto vendiste, cuánto ganaste y qué es lo que más se mira, sin hacer cuentas.</p>
+          <ul class="list">
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Total vendido, ganancia, pedidos y visitas<small>Hoy, 7, 30 o 90 días, comparado con el período anterior.</small></span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Ventas y visitas por día</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Los productos más vendidos y los más vistos</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Un resumen de tu semana, todos los sábados</span></li>
+          </ul>
+        </div>
+        <div class="feat-media reveal">
+          <figure class="shot box">
+            <div class="panel-demo-bar" aria-hidden="true"><span></span><span></span><span></span><p>Panel · Analíticas</p></div>
+            <img src="assets/img/mainstore/analiticas.webp" alt="Analíticas: total vendido, ganancia, pedidos y visitas, con gráficos de ventas y visitas por día" width="1600" height="1000" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <p class="eyebrow reveal">Cómo empezamos</p>
+      <h2 class="section-title reveal"><span>En pocos días,</span> <span class="gr">vendiendo.</span></h2>
+      <ol class="steps reveal">
+        <li class="box"><span class="step-num gr">01</span><h3>Charlamos</h3><p>Nos contás qué vendés y cómo trabajás hoy.</p></li>
+        <li class="box"><span class="step-num gr">02</span><h3>Armamos tu tienda</h3><p>La preparamos con tu marca y te ayudamos a cargar tus productos.</p></li>
+        <li class="box"><span class="step-num gr">03</span><h3>Empezás a vender</h3><p>Compartís el link y los pedidos te llegan al WhatsApp y al panel.</p></li>
+      </ol>
+    </section>
+
+    <section id="precio" class="section container">
+      <div class="ms-price">
+        <div class="reveal">
+          <p class="eyebrow">El precio</p>
+          <h2 class="section-title"><span>Todo esto,</span> <span class="gr">por Gs. 89.000 al mes.</span></h2>
+          <ul class="list box ms-price-list">
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Tu tienda online, editable por vos</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Pedidos al WhatsApp y guardados en el panel</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Productos, talles, colores e inventario</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Ventas, ganancia y visitas, con resumen semanal</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Funciona en el celular y en la computadora</span></li>
+          </ul>
+        </div>
+        <div class="ms-price-side reveal">
+          <div class="price-card">
+            <span class="k">mainstore</span>
+            <span class="cur">Gs.</span>
+            <span class="big">89.000</span>
+            <span class="u">por mes</span>
+            <p class="d">Una cuota fija, en guaraníes. Sin sorpresas.</p>
+          </div>
+        </div>
+      </div>
+      <a class="cta-bar reveal" href="https://wa.me/595987327491" data-wa="Hola, quiero mi mainstore." target="_blank" rel="noopener">
+        <div><strong>Pedí tu mainstore hoy</strong><span>WhatsApp 0987 327 491</span></div>
+        <i class="arw"><svg aria-hidden="true"><use href="#arrow"/></svg></i>
+      </a>
+      <p class="shot-note reveal">¿Querés verlo antes? <a href="https://mainstore-demo.vercel.app/tutorial" target="_blank" rel="noopener">Probá la demo del panel ↗</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="footer-logo"><img src="assets/brand/logo-para-fondo-oscuro.svg" alt="Main Technologies" width="150" height="60"></a>
+      <p>&copy; <span id="year"></span> Main Technologies · Todos los derechos reservados</p>
+      <div class="socials">
+        <a href="https://github.com/petersxx" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js?v=3"></script>
+</body>
+</html>
