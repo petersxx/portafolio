@@ -1063,5 +1063,6 @@ con fecha, qué se hizo y qué archivos se tocaron.
  Fin del documento
 ================================================================
 
-  [2026-12-07] Básico baja a Gs. 89.000/mes (pago inicial sigue en 350.000).
+  [2026-12-07] Precios nuevos: Básico pago único Gs. 500.000 sin cuota; Standard (tienda online)
+    Gs. 1.200.000 + 120.000/mes; Business a medida, cuota = 10 % del pago inicial.
     Sitio rediseñado con el manual de marca v2.0; WhatsApp 0987 327 491.

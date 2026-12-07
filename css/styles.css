@@ -1011,3 +1011,22 @@ a.cta-bar:hover { transform: translateY(-3px); }
 .plan-card.is-featured.reveal.visible { transform: rotate(1.6deg); }
 @media (prefers-reduced-motion: reduce) { .js .plan-card.is-featured.reveal { transform: rotate(1.6deg); } }
 .plan-hero .pill { display: flex; width: fit-content; }
+
+/* Tipo de plan junto al nombre ("Standard · Tienda online"). */
+.plan-kind {
+  display: inline-block;
+  margin-left: 6px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--o1);
+  vertical-align: middle;
+}
+/* Montos escritos en palabras ("Sin cuota mensual", "10 % del pago inicial"). */
+.plan-price dd.dd-text {
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  white-space: normal;
+  text-align: right;
+}
