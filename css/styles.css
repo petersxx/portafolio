@@ -1,57 +1,55 @@
+/* Main Technologies: sistema del manual de marca v2.0 (Desktop/guia-marca).
+   Fondo casi negro con grilla, brillo brasa arriba a la derecha y violeta abajo a la
+   izquierda, títulos Inter Tight 900 apretados con la segunda línea en degradé brasa,
+   tarjeta de precio clara girada y barra de llamada brasa al pie. Tema único oscuro.
+   El azul vive solo dentro del logo. */
 :root {
-  --bg: #03040a;
-  --text: #e9eef9;
-  --text-muted: #9aa5bd;
-  --accent: #6f9bff;
-  --glass: rgba(8, 11, 22, 0.58);
-  --glass-hi: rgba(255, 255, 255, 0.06);
-  --veil: rgba(3, 4, 10, 0.35);
-  --veil-strong: rgba(3, 4, 10, 0.72);
-  --chrome-text: linear-gradient(180deg, #ffffff 0%, #e4ebf8 28%, #a9b7d0 46%, #1c2740 50%, #58698c 58%, #c9d6ee 78%, #ffffff 100%);
-  --chrome-border: linear-gradient(135deg, #ffffff 0%, #5b6780 28%, #eef3ff 50%, #2e384e 72%, #dfe6f5 100%);
-  --chrome-btn: linear-gradient(180deg, #ffffff 0%, #dfe6f3 38%, #8d9ab2 50%, #cfd8ea 62%, #ffffff 100%);
-  --btn-text: #0a0f1d;
-  --shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
-  --card-bg: rgba(10, 14, 26, 0.78);
-  --card-glow: 0 18px 45px rgba(0, 0, 0, 0.55), 0 0 45px rgba(170, 200, 255, 0.32);
+  --bg: #0c0d11;
+  --panel: rgba(15, 16, 21, 0.86);
+  --panel-solid: #0f1015;
+  --text: #f3f1ec;
+  --soft: #cfcdc8;
+  --muted: #a7a6ad;
+  --body-muted: #b9b7b2;
+  --dim: #77767c;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-2: rgba(255, 255, 255, 0.14);
+  --o1: #ff5a36;
+  --o2: #ffa53a;
+  --peach: #ffb48f;
+  --grad: linear-gradient(90deg, var(--o1), var(--o2));
+  --chk-bg: rgba(255, 90, 54, 0.16);
+  --card: #f3f2ee;
+  --ink: #121214;
+  --card-muted: #5d5c60;
+  --card-line: #cfcdc6;
   --radius: 22px;
-  --font-head: "Unbounded", system-ui, sans-serif;
-  --font-body: "Space Grotesk", system-ui, sans-serif;
-  --font-mono: "Space Mono", ui-monospace, monospace;
-}
-
-[data-theme="light"] {
-  --bg: #eef3fc;
-  --text: #0b1533;
-  --text-muted: #3f4d6e;
-  --accent: #1f4fd1;
-  --glass: rgba(255, 255, 255, 0.62);
-  --glass-hi: rgba(255, 255, 255, 0.5);
-  --veil: rgba(238, 243, 252, 0.3);
-  --veil-strong: rgba(238, 243, 252, 0.78);
-  --chrome-text: linear-gradient(180deg, #6f9bff 0%, #1f4fd1 34%, #0a1d66 48%, #9cc0ff 52%, #3f73f0 68%, #0b2a8f 100%);
-  --chrome-border: linear-gradient(135deg, #ffffff 0%, #6f9bff 28%, #ffffff 50%, #1f4fd1 72%, #cfe0ff 100%);
-  --chrome-btn: linear-gradient(180deg, #cfe0ff 0%, #6f9bff 40%, #0b2a8f 50%, #4f84ff 62%, #dbe8ff 100%);
-  --btn-text: #ffffff;
-  --shadow: 0 20px 50px rgba(20, 50, 140, 0.18);
-  --card-bg: rgba(255, 255, 255, 0.85);
-  --card-glow: 0 20px 50px rgba(20, 50, 140, 0.26);
+  --font-head: "Inter Tight", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: var(--bg); }
 
 body {
   font-family: var(--font-body);
-  background: var(--bg);
+  font-size: 16px;
+  /* Sin fondo propio: lo pinta html, así el brillo fijo (.bgfx, z-index -1) queda visible. */
   color: var(--text);
-  line-height: 1.6;
+  line-height: 1.55;
   overflow-x: hidden;
-  transition: background 0.6s, color 0.6s;
+}
+
+/* Samsung Internet fuerza modo oscuro e invierte colores: se fijan los de la marca. */
+@media (prefers-color-scheme: dark) {
+  html { background: var(--bg); }
+  body { color: var(--text); }
 }
 
 a { color: inherit; text-decoration: none; }
+img { max-width: 100%; }
+:focus-visible { outline: 2px solid var(--o2); outline-offset: 3px; border-radius: 6px; }
 
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 
@@ -62,94 +60,82 @@ a { color: inherit; text-decoration: none; }
   padding-left: 20px; padding-right: 20px;
 }
 
-/* Background layers */
-#chrome {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -2;
-  pointer-events: none;
+/* Fondo: grilla de 40px al 9 % de blanco + brillo brasa (arriba a la derecha) y violeta
+   (abajo a la izquierda). Fijo detrás de todo. */
+.bgfx { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: -1; pointer-events: none; }
+.bgfx::before {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  opacity: 0.45;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
-
-.veil {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(90deg, var(--veil-strong) 0%, var(--veil) 55%, transparent 100%);
-  transition: background 0.6s;
-}
-
-.no-webgl body {
+.bgfx::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
   background:
-    radial-gradient(circle at 80% 20%, rgba(111, 155, 255, 0.35), transparent 40%),
-    radial-gradient(circle at 20% 80%, rgba(200, 210, 230, 0.2), transparent 45%),
-    var(--bg);
+    radial-gradient(60vmax 50vmax at 100% 0%, rgba(214, 80, 45, 0.62), rgba(150, 50, 30, 0.28) 45%, transparent 75%),
+    radial-gradient(50vmax 42vmax at 0% 100%, rgba(88, 60, 190, 0.5), transparent 70%);
 }
 
-/* Chrome text */
-.chrome-text {
-  background: var(--chrome-text);
+/* Texto con degradé brasa: una palabra o la segunda línea del título. */
+.gr {
+  background: var(--grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.35));
-}
-[data-theme="light"] .chrome-text { filter: drop-shadow(0 2px 0 rgba(10, 30, 100, 0.2)); }
-
-.shine {
-  background:
-    linear-gradient(110deg, transparent 42%, rgba(255, 255, 255, 0.95) 50%, transparent 58%) no-repeat,
-    var(--chrome-text);
-  background-size: 250% 100%, 100% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  animation: shine 5s ease-in-out infinite;
+  padding-right: 0.04em;
 }
 
-@keyframes shine {
-  0%, 35% { background-position: 130% 0, 0 0; }
-  75%, 100% { background-position: -30% 0, 0 0; }
+/* Etiqueta chica arriba del título. */
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--peach);
+  margin-bottom: 12px;
 }
 
-/* Glass */
-.glass,
-.chrome-edge { position: relative; }
+/* Etiqueta pastilla: borde fino, texto durazno y punto con degradé. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--peach);
+  background: #101116;
+  margin-bottom: 24px;
+}
+.pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--grad); flex: none; }
 
-/* Masked ring so the chrome gradient only paints the 1px edge, never behind the translucent fill. */
-.glass::before,
-.chrome-edge::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  padding: 2px;
-  border-radius: inherit;
-  background: var(--chrome-border);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+/* Caja oscura de las piezas. */
+.box {
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  border-radius: 18px;
 }
 
-.glass {
-  background: var(--glass);
-  border-radius: var(--radius);
-  backdrop-filter: blur(16px) saturate(150%);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  box-shadow: var(--shadow), inset 0 1px 0 var(--glass-hi);
+/* Check de la lista. */
+.chk {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--chk-bg);
+  display: grid;
+  place-items: center;
+  flex: none;
 }
+.chk svg { width: 15px; height: 15px; }
+.on-card .chk { background: rgba(255, 90, 54, 0.14); }
 
 /* Header */
 .site-header {
@@ -161,18 +147,17 @@ a { color: inherit; text-decoration: none; }
 }
 /* Cinta de tecnologías pegada arriba de todo, de borde a borde, encima del navbar.
    El fondo va en .tech-strip y no en la cinta: la cinta difumina sus bordes con una
-   máscara, que también se llevaría el fondo. Opaco como el navbar en mobile, para que
-   el texto que pasa por detrás no se lea a través. */
+   máscara, que también se llevaría el fondo. */
 .tech-strip {
   margin: 0 -20px 10px;
-  background: var(--card-bg);
+  background: rgba(12, 13, 17, 0.92);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(160, 180, 220, 0.25);
+  border-bottom: 1px solid var(--line-2);
 }
 .carousel.tech-ticker { margin: 0; padding: 6px 0; }
 .tech-ticker .carousel-track { animation-duration: 145s; }
-.tech-ticker .tags span { font-size: 0.68rem; padding: 2px 10px; }
+.tech-ticker .tags span { font-size: 0.68rem; padding: 2px 10px; color: var(--muted); }
 /* Las repeticiones son solo relleno visual: sus pastillas van en la misma fila. */
 .tech-ticker .tags .ticker-repeat { display: contents; }
 
@@ -183,52 +168,48 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   gap: 24px;
   height: 62px;
-  padding-left: 24px; padding-right: 24px;
+  padding-left: 12px; padding-right: 12px;
   border-radius: 999px;
   position: relative;
+  background: rgba(15, 16, 21, 0.82);
+  border: 1px solid var(--line-2);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
+/* Marca arriba a la izquierda: isotipo + nombre, como en las piezas. */
 .logo {
-  font-family: var(--font-head);
-  font-weight: 900;
-  font-size: 1.25rem;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-right: auto;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  white-space: nowrap;
 }
+.logo img { width: 40px; height: 40px; border-radius: 10px; display: block; flex: none; }
 
 .nav-links {
   display: flex;
   gap: 26px;
   list-style: none;
+  padding-right: 10px;
 }
 .nav-links a {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-  transition: color 0.2s, text-shadow 0.2s;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 0.2s;
 }
 .nav-links a:hover,
-.nav-links a.active {
-  color: var(--text);
-  text-shadow: 0 0 12px var(--accent);
-}
+.nav-links a.active { color: var(--text); }
+.nav-links a.active { box-shadow: inset 0 -2px 0 var(--o1); }
 
-.theme-toggle {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: none;
-  background: var(--glass);
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  transition: transform 0.5s;
-}
-.theme-toggle svg { width: 22px; height: 22px; }
-.theme-toggle:hover { transform: rotate(90deg); }
+.nav-cta { flex: none; order: 2; }
+.nav-toggle { order: 3; }
 
 .nav-toggle {
   display: none;
@@ -246,247 +227,193 @@ a { color: inherit; text-decoration: none; }
   transition: transform 0.3s, opacity 0.3s;
 }
 
-/* Hero */
-/* El hero vive dentro de un "escenario" alto: mientras se recorre, la caja queda
-   pegada a la pantalla y el CD crece girando hasta ocuparla entera. Al terminar el
-   escenario se despega y aparece el resto de la información. */
-.hero-stage {
-  position: relative;
-  /* Se mete debajo del header (sticky) para que el escenario arranque en el borde superior. */
-  margin-top: calc(-1 * var(--hdr, 90px));
-  height: calc(100vh + var(--cd-zoom));
-  height: calc(100svh + var(--cd-zoom));
-  --cd-zoom: 170vh;
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.25s, filter 0.25s, border-color 0.25s, color 0.25s;
 }
+.btn:hover { transform: translateY(-2px); }
+/* Principal: degradé brasa con texto tinta (AA). */
+.btn-brasa { background: var(--grad); color: var(--ink); }
+.btn-brasa:hover { filter: brightness(1.06); }
+.btn-ghost { background: rgba(15, 16, 21, 0.7); color: var(--text); border-color: var(--line-2); }
+.btn-ghost:hover { border-color: var(--o1); color: var(--peach); }
+.btn-sm { padding: 10px 18px; font-size: 0.92rem; }
+.btn-ink { background: var(--ink); color: var(--text); }
+.btn-ink:hover { filter: brightness(1.3); }
 
-.hero-sticky {
-  position: -webkit-sticky;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
+/* Hero */
+.hero-section {
+  min-height: calc(100vh - var(--hdr, 90px));
+  min-height: calc(100svh - var(--hdr, 90px));
   display: flex;
   align-items: center;
-  padding-top: var(--hdr, 90px);
-  /* Recorta el CD gigante contra los bordes de la pantalla. */
-  overflow: hidden;
+  padding-top: 48px;
+  padding-bottom: 72px;
 }
-
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   align-items: center;
-  gap: 40px;
+  gap: 56px;
 }
+.hero-text { min-width: 0; }
 
-.eyebrow {
-  font-family: var(--font-mono);
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  font-size: 0.8rem;
-  margin-bottom: 18px;
-}
+h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; }
 
-.hero h1 {
-  font-family: var(--font-head);
+.hero h1,
+.plan-hero h1 {
   font-weight: 900;
-  font-size: clamp(2.3rem, 5.6vw, 4.4rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  margin-bottom: 22px;
+  font-size: clamp(2.6rem, 6.4vw, 5.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  margin-bottom: 24px;
 }
+.hero h1 span,
+.plan-hero h1 span,
+.section-title span { display: block; }
 
 .hero-sub {
-  color: var(--text-muted);
-  font-size: 1.12rem;
-  max-width: 520px;
+  color: var(--soft);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.5;
+  max-width: 540px;
   margin-bottom: 34px;
 }
 
-.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
-.btn {
-  display: inline-block;
-  padding: 14px 30px;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  cursor: pointer;
-  border: 1px solid transparent;
-  transition: transform 0.25s, box-shadow 0.25s, filter 0.25s;
-}
-.btn:hover { transform: translateY(-3px); }
-
-.btn-chrome {
-  background: var(--chrome-btn);
-  color: var(--btn-text);
-  box-shadow: 0 8px 28px rgba(111, 155, 255, 0.35), inset 0 1px 0 #fff;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
-}
-[data-theme="light"] .btn-chrome { text-shadow: 0 1px 0 rgba(0, 0, 40, 0.4); }
-.btn-chrome:hover { filter: brightness(1.08); box-shadow: 0 10px 36px rgba(111, 155, 255, 0.55), inset 0 1px 0 #fff; }
-
-.btn-ghost {
-  background: var(--glass);
-  color: var(--text);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.hero-visual {
+/* Lado derecho del hero: lista con check en caja oscura y tarjeta de precio clara
+   girada encima, como en el flyer. */
+.hero-visual { position: relative; min-width: 0; padding-bottom: 20px; }
+.hero-list { padding: 26px 26px 96px; }
+.hero-visual .price-card {
   position: relative;
-  aspect-ratio: 1;
-  max-width: 520px;
-  width: 100%;
-  justify-self: center;
+  margin: -64px -8px 0 auto;
+  width: min(300px, 78%);
 }
 
-/* Sin aspect-ratio (Safari < 15) la caja quedaría en 0 de alto y el CD no se vería. */
-@supports not (aspect-ratio: 1) {
-  .hero-visual::after { content: ""; display: block; padding-top: 100%; }
+.list { list-style: none; display: grid; gap: 14px; }
+.list li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  font-weight: 500;
+  font-size: 1.02rem;
+  color: #eceae5;
+  line-height: 1.35;
+}
+.list li > span:last-child { min-width: 0; padding-top: 3px; }
+.list li small { display: block; font-weight: 400; font-size: 0.92rem; color: var(--body-muted); margin-top: 3px; }
+.list .k { margin-bottom: 4px; }
+
+/* Etiqueta gris de caja (TÍTULO DE BLOQUE). */
+.k {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
-/* Caja que js/main.js mueve y agranda con el scroll (--cd-x/--cd-y/--cd-scale). */
-.cd-stage {
-  position: absolute;
-  /* Si cambia este inset, actualizar CD_INSET en js/main.js (1 - 2 × inset). */
-  top: 6%;
-  right: 6%;
-  bottom: 6%;
-  left: 6%;
-  transform: translate3d(var(--cd-x, 0px), var(--cd-y, 0px), 0) scale(var(--cd-scale, 1));
-  will-change: transform;
+/* Tarjeta de precio: fondo claro, girada 1,6°, línea punteada antes del cierre. */
+.price-card {
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 26px;
+  padding: 26px 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  transform: rotate(1.6deg);
+}
+.price-card .k { color: var(--card-muted); }
+.price-card .cur { display: block; font: 800 1.4rem var(--font-head); letter-spacing: -0.03em; margin-top: 10px; }
+.price-card .big { display: block; font: 900 clamp(2.6rem, 5vw, 3.6rem) var(--font-head); letter-spacing: -0.05em; line-height: 1; }
+.price-card .u { display: block; font-weight: 700; font-size: 1.1rem; color: var(--o1); margin-top: 4px; }
+.price-card .d {
+  border-top: 1.5px dashed var(--card-line);
+  margin-top: 14px;
+  padding-top: 14px;
+  font-size: 0.95rem;
+  color: #47464b;
+  line-height: 1.45;
 }
 
-.cd-frames {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  /* La sombra y el flotado se dividen por la escala para que no crezcan con el CD. */
-  filter:
-    drop-shadow(0 calc(24px / var(--cd-scale, 1)) calc(40px / var(--cd-scale, 1)) rgba(0, 0, 0, 0.45))
-    drop-shadow(0 0 calc(36px / var(--cd-scale, 1)) rgba(111, 155, 255, 0.3));
-  animation: bob 7s ease-in-out infinite;
-}
-/* Los 3 cuadros se apilan; js/main.js les cambia la opacidad y el giro según el scroll. */
-.cd-frames img {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  will-change: opacity, transform;
-}
-.cd-frames img.is-active { opacity: 1; }
-.hero-visual::before {
-  content: "";
-  position: absolute;
-  top: 6%;
-  right: 6%;
-  bottom: 6%;
-  left: 6%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, rgba(158, 192, 255, 0.4), transparent 62%);
-  filter: blur(24px);
-  pointer-events: none;
-  /* Destellos y halo se apagan a medida que el CD toma la pantalla. */
-  opacity: var(--cd-aux, 1);
-}
-
-.hero-sparks {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  opacity: var(--cd-aux, 1);
-  pointer-events: none;
-}
-
-.spark {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: var(--s);
-  height: var(--s);
-  filter: drop-shadow(0 0 8px rgba(150, 190, 255, 0.8));
-  animation: twinkle 3.2s ease-in-out var(--d) infinite;
-}
-
-@keyframes bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(calc(-1 * var(--cd-bob, 14px))); }
-}
-@keyframes twinkle {
-  0%, 100% { transform: scale(0.55) rotate(0deg); opacity: 0.5; }
-  50% { transform: scale(1) rotate(45deg); opacity: 1; }
-}
-
-/* Marquee */
+/* Cinta de rubros */
 .marquee {
   overflow: hidden;
-  border-top: 1px solid rgba(160, 180, 220, 0.25); border-bottom: 1px solid rgba(160, 180, 220, 0.25);
-  background: var(--glass);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  padding-top: 16px; padding-bottom: 16px;
+  border-top: 1px solid var(--line-2);
+  border-bottom: 1px solid var(--line-2);
+  background: rgba(15, 16, 21, 0.86);
+  padding-top: 18px; padding-bottom: 18px;
 }
 .marquee-track {
   display: flex;
+  align-items: center;
   gap: 28px;
   width: max-content;
   animation: marquee 30s linear infinite;
   font-family: var(--font-head);
-  font-weight: 700;
-  font-size: 1.1rem;
-  text-transform: uppercase;
+  font-weight: 900;
+  font-size: 1.3rem;
+  letter-spacing: -0.03em;
   white-space: nowrap;
 }
-.marquee-track span:nth-child(even) { color: var(--accent); }
+.marquee-track i { width: 10px; height: 10px; border-radius: 50%; background: var(--grad); flex: none; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
-/* Sections */
+/* Secciones */
 .section { padding-top: 100px; padding-bottom: 100px; }
 /* Al saltar desde el menú, el título no queda debajo del header (cinta + navbar). */
 .section { scroll-margin-top: calc(var(--hdr, 90px) - 50px); }
 
 .section-title {
-  font-family: var(--font-head);
   font-weight: 900;
-  font-size: clamp(2rem, 4.5vw, 3.2rem);
-  letter-spacing: -0.02em;
-  margin-bottom: 14px;
-  width: fit-content;
+  font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  margin-bottom: 16px;
+  max-width: 900px;
 }
 
 .section-sub {
-  color: var(--text-muted);
+  color: var(--soft);
+  font-size: 1.08rem;
+  max-width: 62ch;
   margin-bottom: 36px;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
 }
 
 .about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 24px;
   margin-top: 30px;
-  padding: 36px;
+  align-items: start;
 }
-.about-grid > p { color: var(--text-muted); font-size: 1.08rem; }
+.about-text { padding: 32px; }
+.about-text p { color: var(--soft); font-size: 1.1rem; max-width: 62ch; }
+.about-facts { padding: 8px 28px; }
+.fact { padding: 18px 0; border-bottom: 1px solid var(--line-2); }
+.fact:last-child { border-bottom: 0; }
+.fact dt { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--peach); margin-bottom: 4px; }
+.fact dd { color: #eceae5; }
 
-/* Continuous marquee-style loop (tech tags): the track holds two identical groups back to back and scrolls exactly one group-width (-50%), so the loop point is invisible. */
+/* Cinta continua (tecnologías y proyectos): el track tiene dos grupos idénticos y se
+   corre exactamente un grupo (-50%), así el reinicio no se nota. */
 .carousel {
   margin: 0 -20px;
   padding: 0 20px;
-  /* Only the loop seam needs clipping. `clip` (not `hidden`) is what keeps the other axis truly
-     visible — `hidden` forces it to `auto`, which clips too. */
   overflow: hidden; /* respaldo para navegadores sin `clip` */
   overflow-x: clip;
   overflow-y: visible;
@@ -496,14 +423,10 @@ a { color: inherit; text-decoration: none; }
 .carousel-track {
   display: flex;
   width: max-content;
-  /* Reversed so it runs against the top marquee. */
   animation: carousel-scroll 40s linear infinite reverse;
 }
 .carousel:hover .carousel-track,
 .carousel:focus-within .carousel-track { animation-play-state: paused; }
-/* The trailing padding belongs to the group, not the track: -50% is then exactly one group wide,
-   which is what keeps the seam invisible. A gap on the track instead would leave it half a gap short.
-   The descendant selector outranks .tags, which would otherwise let the row wrap. */
 .carousel .carousel-group { display: flex; flex-wrap: nowrap; gap: 8px; padding-right: 8px; }
 @keyframes carousel-scroll { to { transform: translateX(-50%); } }
 
@@ -512,22 +435,18 @@ a { color: inherit; text-decoration: none; }
 .services-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: 24px;
+  gap: 16px;
 }
-.service-slot { display: flex; }
+.service-slot { display: flex; min-width: 0; }
 .service-slot > .skill-card { flex: 1; }
-/* Las tarjetas de una misma fila entran escalonadas, de izquierda a derecha. */
 .services-grid .service-slot:nth-child(3n + 2) { --reveal-delay: 0.12s; }
 .services-grid .service-slot:nth-child(3n) { --reveal-delay: 0.24s; }
-/* En una sola columna cada tarjeta ya entra sola: el retardo solo la haría tardar. */
 @media (max-width: 620px) {
   .services-grid .service-slot { --reveal-delay: 0s; }
 }
 
-/* Escenario de scroll de Servicios: mismo recurso que el hero. La rejilla queda pegada
-   a la pantalla y, cuanto más se baja, más tarjetas aparecen (js/main.js escribe --t,
-   de 0 a 1, en cada .service-slot). Cuando la rejilla no entra entera en pantalla
-   (mobile), además se desliza dentro del panel para que cada tarjeta entre centrada. */
+/* Escenario de scroll de Servicios: la rejilla queda pegada a la pantalla y, cuanto más
+   se baja, más tarjetas aparecen (js/main.js escribe --t, de 0 a 1, en cada .service-slot). */
 .services-stage {
   position: relative;
   --srv-scroll: 210vh;
@@ -537,22 +456,13 @@ a { color: inherit; text-decoration: none; }
 .services-sticky {
   position: -webkit-sticky;
   position: sticky;
-  /* --hdr es el alto del header (cinta + navbar); 14px de aire debajo. */
   top: calc(var(--hdr, 90px) + 14px);
   height: calc(100vh - var(--hdr, 90px) - 28px);
   height: calc(100svh - var(--hdr, 90px) - 28px);
   display: flex;
   flex-direction: column;
 }
-/* Ventana por la que se ve la rejilla. js/main.js la desliza escribiendo el transform. */
-.services-viewport {
-  flex: 1;
-  min-height: 0;
-}
-/* Solo cuando la rejilla es más alta que la ventana hay que recortarla, y ahí se
-   difumina contra los bordes en vez de cortarse en línea recta (igual que la cinta
-   de tecnologías). Fuera de ese caso no se recorta, así el brillo de las tarjetas
-   no queda cortado. */
+.services-viewport { flex: 1; min-height: 0; }
 .services-viewport.is-windowed {
   overflow: hidden;
   margin-left: -20px; margin-right: -20px;
@@ -563,97 +473,111 @@ a { color: inherit; text-decoration: none; }
 .services-grid.is-staged .service-slot {
   opacity: var(--t, 0);
   transform: translateY(calc((1 - var(--t, 0)) * 28px));
-  /* Va pegado al scroll: cualquier transición lo haría llegar tarde. */
   transition: none;
 }
 
+/* Tarjeta de servicio / característica: caja oscura con número en cuadrado brasa. */
 .skill-card {
   padding: 26px;
-  background: var(--card-bg);
-  box-shadow: var(--card-glow), inset 0 1px 0 var(--glass-hi);
-  transition: transform 0.3s, box-shadow 0.3s;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  transition: transform 0.3s, border-color 0.3s;
 }
-.skill-card:hover { transform: translateY(-6px); box-shadow: var(--card-glow), 0 0 30px rgba(111, 155, 255, 0.3), inset 0 1px 0 var(--glass-hi); }
-.skill-star {
-  width: 30px;
-  height: 30px;
-  margin-bottom: 12px;
-  filter: drop-shadow(0 0 6px rgba(150, 190, 255, 0.7));
-  transition: transform 0.6s;
+.skill-card:hover { transform: translateY(-4px); border-color: rgba(255, 90, 54, 0.5); }
+.num-tag {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--grad);
+  color: var(--ink);
+  font: 800 14px var(--font-head);
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
 }
-.skill-card:hover .skill-star { transform: rotate(180deg) scale(1.15); }
-.skill-card h3 { font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; margin-bottom: 6px; }
-.skill-card p { color: var(--text-muted); }
+.skill-card h3 { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; line-height: 1.2; }
+.skill-card p { color: var(--body-muted); font-size: 0.98rem; }
 
-/* Proyectos: misma cinta continua que Tecnologías, con tarjetas. Cada copia tiene que
-   ser más ancha que la cinta visible (3 × 404px > 1160px), si no se ve un hueco antes
-   del reinicio. */
+/* Proyectos */
 .carousel-projects { padding-top: 12px; padding-bottom: 12px; }
 .carousel-projects .carousel-track { animation: carousel-scroll 45s linear infinite; }
-.carousel-projects .carousel-group { gap: 24px; padding-right: 24px; }
+.carousel-projects .carousel-group { gap: 16px; padding-right: 16px; }
 .carousel-projects .project-card { flex: none; width: min(380px, 80vw); }
 .project-card {
   display: block;
   overflow: hidden;
-  transition: transform 0.3s, box-shadow 0.3s;
+  transition: transform 0.3s, border-color 0.3s;
 }
-.project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow), 0 0 30px rgba(111, 155, 255, 0.25); }
+.project-card:hover { transform: translateY(-4px); border-color: rgba(255, 90, 54, 0.5); }
 .project-body { padding: 28px; }
-.project-body h3 { font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; margin-bottom: 6px; }
-.project-body p { color: var(--text-muted); margin-bottom: 14px; }
+.project-body h3 { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; margin-bottom: 8px; }
+.project-body p { color: var(--body-muted); font-size: 0.98rem; margin-bottom: 16px; }
+.project-go { display: inline-block; margin-top: 16px; font-weight: 700; font-size: 0.92rem; color: var(--peach); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.tags span {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  padding: 4px 10px;
+.tags span,
+.tags a {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(160, 180, 220, 0.35);
-  color: var(--text);
-  background: var(--glass-hi);
+  border: 1px solid var(--line-2);
+  color: var(--soft);
+  background: rgba(255, 255, 255, 0.03);
 }
+.tags a { transition: border-color 0.2s, color 0.2s; }
+.tags a:hover { border-color: var(--o1); color: var(--peach); }
 
-/* Precios: tres planes con el mismo vidrio y brillo que las tarjetas de Servicios.
-   El recomendado se distingue solo por la etiqueta y el botón cromado. */
+/* Precios: tres planes en caja oscura; el recomendado es la tarjeta clara girada. */
 .pricing-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: 24px;
+  gap: 20px;
   align-items: stretch;
 }
 .plan-card {
   display: flex;
   flex-direction: column;
   padding: 30px;
-  background: var(--card-bg);
-  box-shadow: var(--card-glow), inset 0 1px 0 var(--glass-hi);
-  transition: transform 0.3s, box-shadow 0.3s;
+  border-radius: 22px;
+  min-width: 0;
 }
-.plan-card:hover { transform: translateY(-6px); box-shadow: var(--card-glow), 0 0 30px rgba(111, 155, 255, 0.3), inset 0 1px 0 var(--glass-hi); }
+.plan-card.is-featured {
+  background: var(--card);
+  color: var(--ink);
+  border-color: transparent;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  transform: rotate(1.6deg);
+}
 .plan-badge {
-  font-family: var(--font-mono);
-  color: var(--accent);
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
-  font-size: 0.72rem;
-  margin-bottom: 8px;
+  color: var(--ink);
+  background: var(--grad);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-bottom: 12px;
 }
 .plan-card h3 {
-  font-family: var(--font-head);
   font-weight: 900;
-  font-size: 1.6rem;
-  letter-spacing: -0.02em;
-  width: fit-content;
+  font-size: 2rem;
+  letter-spacing: -0.045em;
+  line-height: 1;
   margin-bottom: 18px;
 }
 /* Sin etiqueta, el título baja para que los tres cuadros de precio queden alineados. */
-.plan-card:not(.is-featured) h3 { margin-top: calc(0.72rem * 1.6 + 8px); }
+.plan-card:not(.is-featured) h3 { margin-top: calc(12px * 1.55 + 8px + 12px); }
 .plan-price {
   padding: 4px 18px;
   border-radius: 14px;
-  border: 1px solid rgba(160, 180, 220, 0.3);
-  background: var(--glass-hi);
+  border: 1px solid var(--line-2);
+  background: rgba(255, 255, 255, 0.03);
   margin-bottom: 18px;
 }
+.is-featured .plan-price { border: 0; border-top: 1.5px dashed var(--card-line); border-bottom: 1.5px dashed var(--card-line); border-radius: 0; background: none; padding-left: 0; padding-right: 0; }
 .plan-price div {
   display: flex;
   justify-content: space-between;
@@ -662,227 +586,191 @@ a { color: inherit; text-decoration: none; }
   gap: 4px 12px;
   padding-top: 12px; padding-bottom: 12px;
 }
-.plan-price div + div { border-top: 1px solid rgba(160, 180, 220, 0.2); }
+.plan-price div + div { border-top: 1px solid var(--line); }
+.is-featured .plan-price div + div { border-top-color: rgba(0, 0, 0, 0.08); }
 .plan-price dt {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 12px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--text-muted);
+  letter-spacing: 0.14em;
+  color: var(--muted);
 }
+.is-featured .plan-price dt { color: var(--card-muted); }
 .plan-price dd {
   font-family: var(--font-head);
-  font-weight: 700;
-  font-size: 1.2rem;
+  font-weight: 900;
+  font-size: 1.5rem;
+  letter-spacing: -0.04em;
   white-space: nowrap;
 }
-.price-cur,
-.price-per {
-  font-family: var(--font-mono);
-  font-weight: 400;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
+.price-cur { font-weight: 800; font-size: 0.9rem; letter-spacing: -0.01em; }
+.price-per { font-family: var(--font-body); font-weight: 700; font-size: 0.85rem; letter-spacing: 0; color: var(--o1); margin-left: 2px; }
 .plan-desc {
-  color: var(--text-muted);
+  color: var(--body-muted);
   padding-bottom: 18px;
   margin-bottom: 18px;
-  border-bottom: 1px solid rgba(160, 180, 220, 0.2);
+  border-bottom: 1px solid var(--line-2);
 }
-.plan-features {
-  list-style: none;
-  display: grid;
-  gap: 10px;
-  margin-bottom: 26px;
-}
-.plan-features li { display: flex; gap: 10px; align-items: flex-start; }
-.plan-features svg {
-  flex: none;
-  width: 14px;
-  height: 14px;
-  margin-top: 0.3em;
-  filter: drop-shadow(0 0 4px rgba(150, 190, 255, 0.7));
-}
-.plan-features strong { color: var(--accent); font-weight: 600; }
+.is-featured .plan-desc { color: #47464b; border-bottom-color: rgba(0, 0, 0, 0.1); }
+.plan-features { list-style: none; display: grid; gap: 12px; margin-bottom: 26px; }
+.plan-features li { display: flex; gap: 12px; align-items: flex-start; font-weight: 500; }
+.plan-features li > span:last-child { padding-top: 3px; min-width: 0; }
+.plan-features strong { color: var(--peach); font-weight: 700; }
+.is-featured .plan-features strong { color: var(--o1); }
 /* El botón queda al pie de la tarjeta aunque las listas tengan distinto largo. */
-.plan-card .btn { margin-top: auto; text-align: center; }
+.plan-card .btn { margin-top: auto; }
 
-/* planes.html: detalle de cada plan. Mismo vidrio y brillo que las tarjetas de Precios,
-   con el precio y el botón a un costado y la lista explicada al otro. */
+/* planes.html */
 .page-plans .section { padding-top: 60px; }
 .back-link {
   display: inline-block;
   margin-bottom: 28px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-  transition: color 0.2s, text-shadow 0.2s;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.2s;
 }
-.back-link:hover { color: var(--text); text-shadow: 0 0 12px var(--accent); }
+.back-link:hover { color: var(--peach); }
 .plan-jump { margin-bottom: 40px; }
-.tags a {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(160, 180, 220, 0.35);
-  color: var(--text);
-  background: var(--glass-hi);
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.tags a:hover { border-color: var(--accent); box-shadow: 0 0 14px rgba(111, 155, 255, 0.3); }
 .plan-detail {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
   gap: 40px;
   padding: 36px;
-  margin-bottom: 28px;
-  background: var(--card-bg);
-  box-shadow: var(--card-glow), inset 0 1px 0 var(--glass-hi);
-  /* Al saltar a #basico, #standard o #business, la tarjeta no queda debajo del header. */
+  margin-bottom: 24px;
+  border-radius: 22px;
   scroll-margin-top: calc(var(--hdr, 90px) + 28px);
 }
-.plan-detail-side { display: flex; flex-direction: column; align-items: flex-start; }
+.plan-detail-side { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
 .plan-detail h2 {
-  font-family: var(--font-head);
   font-weight: 900;
-  font-size: clamp(1.8rem, 3.4vw, 2.4rem);
-  letter-spacing: -0.02em;
+  font-size: clamp(2rem, 3.6vw, 2.8rem);
+  letter-spacing: -0.045em;
+  line-height: 1;
   margin-bottom: 18px;
 }
 .plan-detail .plan-price { align-self: stretch; }
 .plan-detail .plan-more { margin: 16px 0 0; }
-.plan-ideal { color: var(--text-muted); margin-bottom: 24px; }
+.plan-ideal { color: var(--body-muted); margin-bottom: 24px; }
 .plan-ideal strong {
   display: block;
   margin-bottom: 4px;
-  font-family: var(--font-mono);
-  font-weight: 400;
-  font-size: 0.72rem;
+  font-size: 12px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--accent);
+  letter-spacing: 0.16em;
+  color: var(--peach);
 }
-.plan-detail-list { list-style: none; display: grid; gap: 22px; }
+.plan-detail-list { list-style: none; display: grid; gap: 20px; }
 .plan-detail-list li { display: flex; gap: 14px; align-items: flex-start; }
-.plan-detail-list svg {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  margin-top: 0.25em;
-  filter: drop-shadow(0 0 4px rgba(150, 190, 255, 0.7));
-}
-.plan-detail-list h3 { font-family: var(--font-head); font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
-.plan-detail-list p { color: var(--text-muted); }
-.plans-cta {
+.plan-detail-list li > div { min-width: 0; }
+.plan-detail-list h3 { font-weight: 800; font-size: 1.12rem; letter-spacing: -0.02em; margin-bottom: 4px; padding-top: 3px; }
+.plan-detail-list p { color: var(--body-muted); }
+
+/* Barra de llamada: degradé brasa, texto tinta y círculo negro con flecha. */
+.cta-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 18px 28px;
-  padding: 28px 36px;
+  gap: 16px;
+  border-radius: 26px;
+  background: var(--grad);
+  color: var(--ink);
+  padding: 24px 28px;
+  transition: transform 0.25s;
 }
-.plans-cta p { font-size: 1.08rem; max-width: 560px; }
+a.cta-bar:hover { transform: translateY(-3px); }
+.cta-bar strong {
+  display: block;
+  font: 900 clamp(1.5rem, 3.4vw, 2.1rem) var(--font-head);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+.cta-bar span { display: block; font-weight: 700; font-size: 1.02rem; margin-top: 4px; }
+.arw {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--ink);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.arw svg { width: 24px; height: 24px; }
 
-/* standard.html: página propia del plan Standard. Reusa el título del hero, las
-   tarjetas de Servicios (.skill-card) y la tarjeta de Precios (.plan-card). */
+/* standard.html */
 .page-plan .section { padding-top: 50px; padding-bottom: 50px; }
 .page-plan .plan-hero { padding-top: 60px; }
-.plan-hero h1 {
-  font-family: var(--font-head);
-  font-weight: 900;
-  font-size: clamp(2.2rem, 5vw, 3.8rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  max-width: 820px;
-  margin-bottom: 22px;
-}
+.plan-hero h1 { max-width: 900px; }
 .plan-hero .hero-sub { max-width: 640px; }
 .plan-hero-buy {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 14px 24px;
+  gap: 18px 28px;
   margin-bottom: 26px;
 }
-.plan-hero-price { font-family: var(--font-head); font-weight: 700; font-size: 1.6rem; }
-.plan-hero-price .price-cur,
-.plan-hero-price .price-per { font-size: 0.85rem; }
+.plan-hero-price { font-family: var(--font-head); font-weight: 900; font-size: 2rem; letter-spacing: -0.045em; line-height: 1.1; }
+.plan-hero-price .price-cur { font-size: 1.1rem; }
+.plan-hero-price .price-per { font-size: 1rem; }
 .price-setup {
   display: block;
-  font-family: var(--font-mono);
-  font-weight: 400;
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.92rem;
+  letter-spacing: 0;
+  color: var(--muted);
 }
 .feature-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  gap: 24px;
+  gap: 16px;
 }
-/* Ejemplo real del plan: captura del sitio en un marco de navegador, como la demo del panel. */
 .example-card {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   gap: 36px;
   align-items: center;
   padding: 22px 36px 22px 22px;
-  background: var(--card-bg);
-  box-shadow: var(--card-glow), inset 0 1px 0 var(--glass-hi);
-  transition: transform 0.3s, box-shadow 0.3s;
+  border-radius: 22px;
+  transition: transform 0.3s, border-color 0.3s;
 }
-.example-card:hover { transform: translateY(-6px); box-shadow: var(--card-glow), 0 0 30px rgba(111, 155, 255, 0.3), inset 0 1px 0 var(--glass-hi); }
+.example-card:hover { transform: translateY(-4px); border-color: rgba(255, 90, 54, 0.5); }
 .example-shot {
   padding: 12px;
   border-radius: 16px;
-  border: 1px solid rgba(160, 180, 220, 0.25);
-  background: var(--glass-hi);
+  border: 1px solid var(--line-2);
+  background: rgba(255, 255, 255, 0.03);
 }
 .example-shot img { display: block; width: 100%; height: auto; border-radius: 10px; }
-.example-body h3 { font-family: var(--font-head); font-weight: 700; font-size: 1.4rem; margin-bottom: 8px; }
-.example-body p { color: var(--text-muted); margin-bottom: 14px; }
-.example-link {
-  display: inline-block;
-  margin-top: 18px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-}
-.example-card:hover .example-link { text-shadow: 0 0 12px var(--accent); }
+.example-body h3 { font-weight: 900; font-size: 1.8rem; letter-spacing: -0.04em; margin-bottom: 8px; }
+.example-body p { color: var(--body-muted); margin-bottom: 14px; }
+.example-link { display: inline-block; margin-top: 18px; font-weight: 700; color: var(--peach); }
 .plan-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   gap: 48px;
   align-items: center;
 }
-.plan-split .plan-features { margin-bottom: 0; }
 
 /* Maqueta estática del panel: muestra cómo se ve editar un precio. */
-.panel-demo {
-  padding: 22px;
-  background: var(--card-bg);
-  box-shadow: var(--card-glow), inset 0 1px 0 var(--glass-hi);
-}
+.panel-demo { padding: 22px; border-radius: 22px; min-width: 0; }
 .panel-demo-bar {
   display: flex;
   align-items: center;
   gap: 6px;
   padding-bottom: 14px;
   margin-bottom: 8px;
-  border-bottom: 1px solid rgba(160, 180, 220, 0.2);
+  border-bottom: 1px solid var(--line-2);
 }
-.panel-demo-bar span { width: 10px; height: 10px; border-radius: 50%; background: rgba(160, 180, 220, 0.35); }
+.panel-demo-bar span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
 .panel-demo-bar p {
   margin-left: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 12px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--text-muted);
+  letter-spacing: 0.14em;
+  color: var(--muted);
 }
 .panel-demo-list { list-style: none; }
 .panel-demo-list li {
@@ -893,72 +781,58 @@ a { color: inherit; text-decoration: none; }
   padding: 12px 10px;
   border-radius: 12px;
 }
-.panel-demo-list li + li { border-top: 1px solid rgba(160, 180, 220, 0.12); }
-.panel-demo-list li.is-editing {
-  border: 1px solid var(--accent);
-  background: var(--glass-hi);
-  box-shadow: 0 0 20px rgba(111, 155, 255, 0.2);
-}
+.panel-demo-list li + li { border-top: 1px solid var(--line); }
+.panel-demo-list li.is-editing { border: 1px solid var(--o1); background: rgba(255, 90, 54, 0.08); }
 .panel-demo-list li.is-editing + li { border-top-color: transparent; }
 .panel-demo-list strong { display: block; font-weight: 600; }
-.panel-demo-list small { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); }
-.panel-demo-list em { font-style: normal; color: var(--accent); }
-.panel-demo-price { font-family: var(--font-head); font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
-.panel-demo-price s { font-family: var(--font-mono); font-weight: 400; font-size: 0.7rem; color: var(--text-muted); }
+.panel-demo-list small { font-size: 0.78rem; color: var(--muted); }
+.panel-demo-list em { font-style: normal; color: var(--peach); }
+.panel-demo-price { font-family: var(--font-head); font-weight: 800; font-size: 1rem; white-space: nowrap; }
+.panel-demo-price s { font-family: var(--font-body); font-weight: 400; font-size: 0.78rem; color: var(--muted); }
 .panel-demo-caret {
   display: inline-block;
   width: 2px;
   height: 1em;
   margin-left: 2px;
   vertical-align: -0.15em;
-  background: var(--accent);
+  background: var(--o2);
   animation: caret 1s steps(1) infinite;
 }
 @keyframes caret { 50% { opacity: 0; } }
 .panel-demo-edit {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(160, 180, 220, 0.35);
-  background: var(--glass-hi);
+  border: 1px solid var(--line-2);
 }
-.is-editing .panel-demo-edit { background: var(--chrome-btn); color: var(--btn-text); border-color: transparent; }
-.panel-demo-note {
-  margin-top: 12px;
-  text-align: right;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--text-muted);
-}
+.is-editing .panel-demo-edit { background: var(--grad); color: var(--ink); border-color: transparent; }
+.panel-demo-note { margin-top: 12px; text-align: right; font-size: 0.78rem; color: var(--dim); }
 
 .tech-box {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   gap: 40px;
   padding: 36px;
-  background: var(--card-bg);
-  box-shadow: var(--card-glow), inset 0 1px 0 var(--glass-hi);
+  border-radius: 22px;
 }
-.tech-label,
-.tech-note { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
-.tech-label { text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 10px; }
-.tech-note { margin-top: 10px; }
+.tech-box > * { min-width: 0; }
+.tech-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: var(--peach); margin-bottom: 10px; }
+.tech-note { margin-top: 10px; font-size: 0.92rem; color: var(--muted); }
 .domain-name {
   font-family: var(--font-head);
-  font-weight: 700;
-  font-size: clamp(1.3rem, 3vw, 1.7rem);
-  line-height: 1.4;
+  font-weight: 900;
+  font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+  letter-spacing: -0.04em;
+  line-height: 1.25;
   overflow-wrap: anywhere;
 }
-.domain-name span { color: var(--accent); }
+.domain-name span { color: var(--o2); }
 .steps {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 24px;
+  gap: 16px;
 }
 .steps li { padding: 28px; }
 .step-num {
@@ -966,37 +840,44 @@ a { color: inherit; text-decoration: none; }
   width: fit-content;
   font-family: var(--font-head);
   font-weight: 900;
-  font-size: 2.2rem;
-  line-height: 1.1;
-  margin-bottom: 10px;
+  font-size: 2.8rem;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  margin-bottom: 12px;
 }
-.steps h3 { font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; margin-bottom: 6px; }
-.steps p { color: var(--text-muted); }
-.plan-final .plan-desc a { color: var(--accent); }
-.plan-final .plan-desc a:hover { text-shadow: 0 0 12px var(--accent); }
+.steps h3 { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; margin-bottom: 6px; }
+.steps p { color: var(--body-muted); }
+.plan-final .plan-desc a { color: var(--o1); font-weight: 700; }
 .plan-final { max-width: 460px; margin: 0 auto; }
 
+/* Contacto */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
 .contact-form {
-  max-width: 640px;
   display: grid;
   gap: 18px;
-  padding: 32px;
+  padding: 30px;
+  border-radius: 22px;
 }
 .form-row { display: grid; gap: 6px; }
 .form-row label {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 12px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--text-muted);
+  letter-spacing: 0.16em;
+  color: var(--muted);
 }
 .form-row input,
 .form-row textarea {
   font: inherit;
   padding: 12px 16px;
   border-radius: 14px;
-  border: 1px solid rgba(160, 180, 220, 0.3);
-  background: var(--glass-hi);
+  border: 1px solid var(--line-2);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--text);
   resize: vertical;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -1004,88 +885,79 @@ a { color: inherit; text-decoration: none; }
 .form-row input:focus,
 .form-row textarea:focus {
   outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(111, 155, 255, 0.25), 0 0 20px rgba(111, 155, 255, 0.25);
+  border-color: var(--o1);
+  box-shadow: 0 0 0 3px rgba(255, 90, 54, 0.22);
 }
 .contact-form .btn { justify-self: start; }
-.form-note { font-size: 0.82rem; color: var(--text-muted); font-family: var(--font-mono); }
+.form-note { font-size: 0.88rem; color: var(--muted); }
+.contact-side { display: grid; gap: 20px; min-width: 0; }
+.contact-side .list { padding: 28px; }
 
 /* Footer */
 .site-footer {
-  border-top: 1px solid rgba(160, 180, 220, 0.2);
-  background: var(--glass);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  padding-top: 28px; padding-bottom: 28px;
-  color: var(--text-muted);
-  font-size: 0.88rem;
-  font-family: var(--font-mono);
+  border-top: 1px solid var(--line-2);
+  background: rgba(12, 13, 17, 0.9);
+  padding-top: 40px; padding-bottom: 40px;
+  color: var(--dim);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 .footer-inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 20px;
 }
-.logo-sm { font-family: var(--font-head); font-weight: 900; }
-.socials a:hover { color: var(--text); text-shadow: 0 0 10px var(--accent); }
+/* Logo completo: mínimo 120px de ancho (manual). */
+.footer-logo img { display: block; width: 150px; height: auto; }
+.socials a:hover { color: var(--peach); }
 
 /* Reveal */
-/* Solo se esconden si hay JS (clase .js, la pone el <head>): sin JS se ve todo. */
 .js .reveal {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity 0.8s ease, transform 0.8s ease;
-  /* --reveal-delay escalona los elementos que entran juntos (ver .services-grid). */
   transition-delay: var(--reveal-delay, 0s);
 }
 .reveal.visible { opacity: 1; transform: none; }
+/* Las tarjetas giradas conservan el giro al aparecer. */
+.js .price-card.reveal { transform: translateY(28px) rotate(1.6deg); }
+.price-card.reveal.visible { transform: rotate(1.6deg); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .shine, .cd-frames, .spark, .marquee-track, .carousel-track, .panel-demo-caret { animation: none; }
-  /* Sin movimiento, Proyectos vuelve a ser una rejilla quieta con una sola copia. */
+  .js .price-card.reveal { transform: rotate(1.6deg); }
+  .marquee-track, .carousel-track, .panel-demo-caret { animation: none; }
   .carousel-projects { -webkit-mask-image: none; mask-image: none; }
   .carousel-projects .carousel-track { width: auto; animation: none; }
   .carousel-projects .carousel-group { flex-wrap: wrap; padding-right: 0; }
   .carousel-projects .carousel-group[aria-hidden] { display: none; }
   .carousel-projects .project-card { flex: 1 1 260px; width: auto; }
-}
-
-/* Sin movimiento: el hero y Servicios vuelven a ser secciones normales, sin escenario
-   ni zoom. js/main.js tampoco monta los escenarios (stagesOn). */
-@media (prefers-reduced-motion: reduce) {
-  .hero-stage { height: auto; margin-top: 0; }
   .services-stage { height: auto; }
   .services-sticky { position: static; height: auto; }
   .services-viewport { overflow: visible; }
-  .hero-sticky { position: static; height: auto; overflow: visible; padding-top: 60px; padding-bottom: 60px; }
-  .cd-stage { transform: none; will-change: auto; }
 }
 
 /* Responsive */
-@media (max-width: 860px) {
-  /* Apilado: el CD tiene que entrar en la pantalla junto con el texto. */
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .hero-stage { --cd-zoom: 140vh; }
-  .hero h1 { margin-bottom: 14px; }
-  .hero-sub { font-size: 1.02rem; margin-bottom: 22px; }
-  /* 260px es el respaldo para navegadores sin svh; los demás usan la segunda línea. */
-  .hero-visual { max-width: 260px; margin-left: auto; margin-right: auto; }
-  .hero-visual { max-width: min(300px, 30svh); }
-  .about-grid { padding: 26px; }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .hero-section { min-height: 0; padding-top: 32px; }
+  .hero-visual { max-width: 520px; }
+  .about-grid,
+  .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .plan-split { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .example-card { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 16px 16px 26px; }
   .example-body { padding: 0 8px; }
-  .veil { background: var(--veil-strong); }
 }
 
-/* Menú hamburguesa hasta 980px: más angosto, el logo se parte en dos líneas y los
-   links no entran (entre ~721 y ~860px el botón de tema quedaba afuera del navbar). */
+/* Menú hamburguesa hasta 980px. */
 @media (max-width: 980px) {
-  .nav-toggle { display: flex; }
+  .nav-toggle { display: flex; order: 3; }
+  .nav-cta { order: 2; }
   .nav-links {
     position: absolute;
     top: calc(100% + 10px);
@@ -1093,99 +965,67 @@ a { color: inherit; text-decoration: none; }
     right: 0;
     flex-direction: column;
     gap: 0;
+    padding: 0;
     border-radius: var(--radius);
-    background: var(--glass);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: #0f1015;
+    border: 1px solid var(--line-2);
     max-height: 0;
     opacity: 0;
     overflow: hidden;
-    /* visibility saca los links del orden de tabulación mientras el menú está cerrado;
-       se aplica al final del cierre para no cortar el fundido. */
     visibility: hidden;
     transition: max-height 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s;
   }
-  .nav-links::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    padding: 2px;
-    border-radius: inherit;
-    background: var(--chrome-border);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-  }
-  .nav-links.open { max-height: 340px; opacity: 1; visibility: visible; transition-delay: 0s; }
-  .nav-links a { display: block; padding: 14px 22px; }
+  .nav-links.open { max-height: 380px; opacity: 1; visibility: visible; transition-delay: 0s; }
+  .nav-links a { display: block; padding: 14px 22px; font-size: 1rem; }
+  .nav-links a.active { box-shadow: inset 3px 0 0 var(--o1); }
   .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
   .nav-toggle.open span:nth-child(2) { opacity: 0; }
   .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-  /* Más opaco que el vidrio general: el texto que pasa por detrás no se lee a través. */
-  .nav { background: var(--card-bg); }
+  .nav { gap: 12px; padding-right: 8px; }
 }
 
 @media (max-width: 720px) {
   .site-header { padding-left: 12px; padding-right: 12px; }
-  .tech-strip { margin-left: -12px; margin-right: -12px; }
-  .nav { padding-left: 18px; padding-right: 18px; }
-  .logo { font-size: 0.95rem; line-height: 1.05; }
+  .tech-strip { margin-left: -12px; margin-right: -12px; margin-bottom: 6px; }
+  .carousel.tech-ticker { padding-top: 4px; padding-bottom: 4px; }
+  .tech-ticker .tags span { font-size: 0.62rem; padding: 1px 8px; }
+  .nav { height: 56px; padding-left: 8px; }
+  .logo { font-size: 1rem; gap: 8px; }
+  .logo img { width: 36px; height: 36px; }
   .section { padding-top: 70px; padding-bottom: 70px; }
   /* Servicios en mobile: tarjetas estáticas, sin escenario de scroll ni aparición. */
   .services-stage { height: auto; }
   .services-sticky { position: static; height: auto; }
   .services-viewport { overflow: visible; }
   .js .service-slot.reveal { opacity: 1; transform: none; transition: none; }
-  /* La base del header queda en --hdr: el hero
-     arranca debajo de eso. Si no entra en la pantalla fija, se alinea arriba en vez
-     de centrarse y quedar tapado por el navbar. */
-  .hero-sticky { padding-top: calc(var(--hdr, 90px) + 22px); align-items: safe center; }
-  .hero-visual { max-width: min(300px, 26svh); }
-  /* Menos relleno lateral: los dos botones entran en una fila aun con la letra agrandada. */
-  .hero-actions .btn { padding-left: 20px; padding-right: 20px; }
-  /* Sombra fija: la de escritorio depende de --cd-scale y obliga a redibujar el CD en
-     cada cuadro del zoom, que en el celular es lo que lo hace trabarse. */
-  .cd-frames { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 22px rgba(111, 155, 255, 0.3)); }
-  /* Atado al ancho (vw) y no a rem: si el celular tiene la letra agrandada, la palabra
-     más larga ("Construimos") igual entra en la pantalla. */
-  .hero h1 { font-size: min(8.6vw, 2.3rem); }
-  .contact-form { padding: 22px; }
+  .hero h1, .plan-hero h1 { font-size: min(11.5vw, 3.2rem); }
+  .hero-actions .btn { flex: 1 1 auto; }
+  .hero-list { padding: 22px 20px 84px; }
+  .hero-visual .price-card { margin-right: 0; width: min(270px, 84%); }
+  .about-text, .about-facts, .contact-form, .contact-side .list { padding-left: 22px; padding-right: 22px; }
   .plan-card { padding: 24px; }
-  /* Apiladas no hay nada que alinear: sin el hueco de la etiqueta. */
   .plan-card:not(.is-featured) h3 { margin-top: 0; }
+  .plan-card.is-featured { transform: rotate(1deg); }
   .plan-detail { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 24px; }
-  .plans-cta { padding: 24px; }
   .tech-box { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 24px; }
-  /* El precio tachado pasa arriba del nuevo: si no, aplasta el nombre del producto. */
+  .cta-bar { padding: 20px 20px 20px 22px; border-radius: 22px; }
+  .arw { width: 50px; height: 50px; }
   .panel-demo-list li { gap: 8px; padding: 12px 8px; }
   .panel-demo-price { text-align: right; }
   .panel-demo-price s { display: block; }
 }
 
-/* Inicio apilado (hasta 860px): el CD ocupa el alto que deja libre el texto (hasta
-   300px) en vez de un tamaño fijo. Con un tamaño fijo, en pantallas bajas el CD caía
-   debajo del borde y la pantalla fija del hero lo recortaba: se veía un espacio vacío.
-   Solo con escenario (sin "reducir movimiento") y con aspect-ratio, que es lo que
-   mantiene la caja cuadrada al fijarle el alto. */
-@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
-  @supports (aspect-ratio: 1) {
-    .hero-sticky { align-items: stretch; padding-bottom: 20px; }
-    .hero { height: 100%; grid-template-rows: auto minmax(0, 1fr); }
-    .hero-visual { height: min(100%, 300px); width: auto; max-width: 100%; align-self: center; }
-  }
+/* Celulares chicos (Samsung a 360px y menos): el botón del navbar no entra junto al
+   nombre, queda solo dentro del menú. */
+.nav-links .nav-links-cta { display: none; }
+@media (max-width: 420px) {
+  .nav-cta { display: none; }
+  .nav-links .nav-links-cta { display: block; }
+  .nav-links .nav-links-cta a { color: var(--peach); font-weight: 700; }
 }
 
-/* Celular: el inicio más compacto (cinta más baja, menos aire y bajada más chica)
-   para que al CD le quede lugar debajo del texto. */
-@media (max-width: 720px) {
-  .tech-strip { margin-bottom: 6px; }
-  .carousel.tech-ticker { padding-top: 4px; padding-bottom: 4px; }
-  .tech-ticker .tags span { font-size: 0.62rem; padding: 1px 8px; }
-  .hero-sticky { padding-top: calc(var(--hdr, 90px) + 12px); }
-  .eyebrow { margin-bottom: 10px; }
-  .hero-sub { font-size: 0.95rem; line-height: 1.5; margin-bottom: 18px; }
-}
+/* Tarjeta clara de plan que además aparece con el scroll (standard.html): conserva el giro. */
+.js .plan-card.is-featured.reveal { transform: translateY(28px) rotate(1.6deg); }
+.plan-card.is-featured.reveal.visible { transform: rotate(1.6deg); }
+@media (prefers-reduced-motion: reduce) { .js .plan-card.is-featured.reveal { transform: rotate(1.6deg); } }
+.plan-hero .pill { display: flex; width: fit-content; }

@@ -1,42 +1,41 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Main Technologies ✦ Desarrollo de Software</title>
-  <meta name="description" content="Main Technologies — empresa de desarrollo de software: páginas web, aplicaciones y sistemas a medida." />
+  <meta name="color-scheme" content="only light" />
+  <meta name="theme-color" content="#0c0d11" />
+  <title>Main Technologies · Desarrollo de Software</title>
+  <meta name="description" content="Main Technologies — empresa de desarrollo de software: páginas web, tiendas online, paneles y sistemas a medida para negocios de Paraguay." />
   <link rel="canonical" href="https://maintechnologies.dev/" />
   <!-- Vista previa al compartir el link (WhatsApp, redes, Slack, etc.). -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Main Technologies" />
   <meta property="og:locale" content="es_PY" />
   <meta property="og:url" content="https://maintechnologies.dev/" />
-  <meta property="og:title" content="Main Technologies ✦ Desarrollo de Software" />
-  <meta property="og:description" content="Empresa de desarrollo de software: páginas web, aplicaciones y sistemas a medida." />
+  <meta property="og:title" content="Main Technologies · Desarrollo de Software" />
+  <meta property="og:description" content="Webs, tiendas online, paneles y sistemas a medida para negocios de Paraguay." />
   <meta property="og:image" content="https://maintechnologies.dev/assets/img/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Main Technologies — desarrollo de software" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Main Technologies ✦ Desarrollo de Software" />
-  <meta name="twitter:description" content="Empresa de desarrollo de software: páginas web, aplicaciones y sistemas a medida." />
+  <meta name="twitter:title" content="Main Technologies · Desarrollo de Software" />
+  <meta name="twitter:description" content="Webs, tiendas online, paneles y sistemas a medida para negocios de Paraguay." />
   <meta name="twitter:image" content="https://maintechnologies.dev/assets/img/og-image.jpg" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'><path d='M0-50C4-12 12-4 50 0 12 4 4 12 0 50-4 12-12 4-50 0-12-4-4-12 0-50Z' fill='%236f9bff'/></svg>">
+  <link rel="icon" href="assets/brand/icono-app.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/brand/icono-app.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css" />
-  <!-- Antes de pintar: aplica el tema guardado (sin destello del oscuro) y marca que hay JS,
-       lo único que habilita a esconder los elementos .reveal hasta que entran en pantalla.
-       Si js/main.js no llega a arrancar (bloqueado, error en un navegador viejo), a los 3 s
-       se quita la marca y el contenido se ve igual. Sintaxis ES5 a propósito. -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=2" />
+  <!-- Marca que hay JS, lo único que habilita a esconder los elementos .reveal hasta que
+       entran en pantalla. Si js/common.js no llega a arrancar, a los 3 s se quita la marca
+       y el contenido se ve igual. Sintaxis ES5 a propósito. -->
   <script>
     (function () {
       var root = document.documentElement;
       root.className += " js";
-      try {
-        if (localStorage.getItem("theme") === "light") root.setAttribute("data-theme", "light");
-      } catch (e) {}
       setTimeout(function () {
         if (!window.revealReady) root.className = root.className.replace(/(^|\s)js(\s|$)/, " ");
       }, 3000);
@@ -46,23 +45,11 @@
 <body>
   <svg class="sprite" aria-hidden="true" focusable="false">
     <defs>
-      <linearGradient id="g-chrome" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ffffff"/>
-        <stop offset=".34" stop-color="#cfdaf0"/>
-        <stop offset=".48" stop-color="#4a64a0"/>
-        <stop offset=".52" stop-color="#0a1633"/>
-        <stop offset=".64" stop-color="#6f9bff"/>
-        <stop offset=".86" stop-color="#e8f0ff"/>
-        <stop offset="1" stop-color="#ffffff"/>
-      </linearGradient>
-      <symbol id="star" viewBox="-50 -50 100 100">
-        <path d="M0-50C4-12 12-4 50 0 12 4 4 12 0 50-4 12-12 4-50 0-12-4-4-12 0-50Z" fill="url(#g-chrome)"/>
-      </symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#ff5a36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#ffa53a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     </defs>
   </svg>
-
-  <canvas id="chrome" aria-hidden="true"></canvas>
-  <div class="veil" aria-hidden="true"></div>
+  <div class="bgfx" aria-hidden="true"></div>
 
   <header class="site-header">
     <!-- Cinta de tecnologías: cada copia repite la lista 4 veces para ser más ancha que
@@ -85,8 +72,9 @@
         </div>
       </div>
     </div>
-    <nav class="nav glass">
-      <a href="#inicio" class="logo chrome-text">Main Technologies</a>
+    <nav class="nav">
+      <a href="#inicio" class="logo"><img src="assets/brand/icono-app.svg" alt="" width="40" height="40">Main Technologies</a>
+      <a href="#contacto" class="btn btn-brasa btn-sm nav-cta">Hablemos</a>
       <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -98,46 +86,41 @@
         <li><a href="#precios">Precios</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
-      <button class="theme-toggle chrome-edge" id="themeToggle" aria-label="Cambiar a ice chrome">
-        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
-      </button>
     </nav>
   </header>
 
   <main>
-    <!-- Escenario de scroll: el hero queda fijo mientras el CD crece girando hasta llenar la pantalla. -->
-    <section id="inicio" class="hero-stage">
-      <div class="hero-sticky">
-        <div class="hero container">
-          <div class="hero-text reveal">
-            <p class="eyebrow">✦ desarrollo de software · web &amp; apps ✦</p>
-            <h1><span class="chrome-text shine">Construimos tu software a medida.</span></h1>
-            <p class="hero-sub">
-              Somos Main Technologies, una empresa de desarrollo de software. Diseñamos y construimos
-              páginas web, aplicaciones y sistemas a medida: rápidos, pulidos y con personalidad.
-            </p>
-            <div class="hero-actions">
-              <a href="#proyectos" class="btn btn-chrome">Ver proyectos</a>
-              <a href="#contacto" class="btn btn-ghost chrome-edge">Hablemos</a>
-            </div>
+    <section id="inicio" class="section hero-section">
+      <div class="hero container">
+        <div class="hero-text reveal">
+          <p class="pill"><i></i>Webs para negocios de Paraguay</p>
+          <h1><span>Construimos tu software</span> <span class="gr">a medida.</span></h1>
+          <p class="hero-sub">
+            Somos Main Technologies, una empresa de desarrollo de software. Diseñamos y construimos
+            páginas web, tiendas online, paneles y sistemas a medida. Nosotros lo armamos, vos vendés.
+          </p>
+          <div class="hero-actions">
+            <a href="#precios" class="btn btn-brasa">Ver precios</a>
+            <a href="#proyectos" class="btn btn-ghost">Ver proyectos</a>
           </div>
+        </div>
 
-          <div class="hero-visual reveal" aria-hidden="true">
-            <div class="cd-stage">
-              <div class="cd-frames">
-                <picture><source srcset="assets/img/cd-1.webp" type="image/webp"><img src="assets/img/cd-1.png" alt="" width="1040" height="1040" decoding="async" class="is-active"></picture>
-                <picture><source srcset="assets/img/cd-2.webp" type="image/webp"><img src="assets/img/cd-2.png" alt="" width="1040" height="1040" decoding="async"></picture>
-                <picture><source srcset="assets/img/cd-3.webp" type="image/webp"><img src="assets/img/cd-3.png" alt="" width="1040" height="1040" decoding="async"></picture>
-              </div>
-            </div>
-            <div class="hero-sparks">
-              <svg class="spark" style="--x:6%;--y:12%;--s:46px;--d:0s" viewBox="0 0 100 100"><use href="#star"/></svg>
-              <svg class="spark" style="--x:82%;--y:6%;--s:28px;--d:.6s" viewBox="0 0 100 100"><use href="#star"/></svg>
-              <svg class="spark" style="--x:90%;--y:70%;--s:52px;--d:1.2s" viewBox="0 0 100 100"><use href="#star"/></svg>
-              <svg class="spark" style="--x:14%;--y:80%;--s:24px;--d:1.8s" viewBox="0 0 100 100"><use href="#star"/></svg>
-              <svg class="spark" style="--x:62%;--y:92%;--s:18px;--d:.9s" viewBox="0 0 100 100"><use href="#star"/></svg>
-              <svg class="spark" style="--x:2%;--y:48%;--s:16px;--d:2.2s" viewBox="0 0 100 100"><use href="#star"/></svg>
-            </div>
+        <div class="hero-visual reveal">
+          <div class="box hero-list">
+            <span class="k">Todo incluido</span>
+            <ul class="list" style="margin-top:16px">
+              <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Los mensajes te llegan al WhatsApp</span></li>
+              <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Dominio propio incluido</span></li>
+              <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Diseño con tu marca, en celular y computadora</span></li>
+              <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Los cambios los hacemos nosotros</span></li>
+            </ul>
+          </div>
+          <div class="price-card">
+            <span class="k">Plan Básico · desde</span>
+            <span class="cur">Gs.</span>
+            <span class="big">149.000</span>
+            <span class="u">por mes</span>
+            <p class="d">+ Gs. 350.000 de setup único. Sin programar, sin complicaciones.</p>
           </div>
         </div>
       </div>
@@ -145,19 +128,27 @@
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>Diseño web</span><span>✦</span><span>Software a medida</span><span>✦</span><span>E-commerce</span><span>✦</span><span>Landing pages</span><span>✦</span><span>Automatización</span><span>✦</span><span>APIs</span><span>✦</span>
-        <span>Diseño web</span><span>✦</span><span>Software a medida</span><span>✦</span><span>E-commerce</span><span>✦</span><span>Landing pages</span><span>✦</span><span>Automatización</span><span>✦</span><span>APIs</span><span>✦</span>
+        <span>Diseño web</span><i></i><span>Software a medida</span><i></i><span>Tiendas online</span><i></i><span>Landing pages</span><i></i><span>Automatización</span><i></i><span>Paneles</span><i></i>
+        <span>Diseño web</span><i></i><span>Software a medida</span><i></i><span>Tiendas online</span><i></i><span>Landing pages</span><i></i><span>Automatización</span><i></i><span>Paneles</span><i></i>
       </div>
     </div>
 
     <section id="nosotros" class="section container">
-      <h2 class="section-title chrome-text reveal">Nosotros</h2>
-      <div class="about-grid glass reveal">
-        <p>
-          En Main Technologies transformamos ideas en productos digitales. Acompañamos a empresas y
-          emprendedores en todo el proceso: análisis, diseño, desarrollo, lanzamiento y soporte.
-          Escribimos código simple y mantenible, y entregamos soluciones que resuelven problemas reales de negocio.
-        </p>
+      <p class="eyebrow reveal">Nosotros</p>
+      <h2 class="section-title reveal"><span>De la idea</span> <span class="gr">al lanzamiento.</span></h2>
+      <div class="about-grid reveal">
+        <div class="box about-text">
+          <p>
+            En Main Technologies transformamos ideas en productos digitales. Acompañamos a empresas y
+            emprendedores en todo el proceso: análisis, diseño, desarrollo, lanzamiento y soporte.
+            Escribimos código simple y mantenible, y entregamos soluciones que resuelven problemas reales de negocio.
+          </p>
+        </div>
+        <dl class="box about-facts">
+          <div class="fact"><dt>Qué somos</dt><dd>Un equipo de desarrollo de software.</dd></div>
+          <div class="fact"><dt>Qué hacemos</dt><dd>Webs, tiendas online, paneles y herramientas a medida.</dd></div>
+          <div class="fact"><dt>Para quién</dt><dd>Negocios y emprendedores de Paraguay.</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -165,49 +156,50 @@
       <!-- Escenario de scroll: la rejilla queda fija y cada tarjeta entra a medida que se baja. -->
       <div class="services-stage">
         <div class="services-sticky">
-          <h2 class="section-title chrome-text reveal">Servicios</h2>
+          <p class="eyebrow reveal">Servicios</p>
+          <h2 class="section-title reveal"><span>Lo que</span> <span class="gr">armamos.</span></h2>
           <div class="services-viewport">
             <div class="services-grid">
               <div class="service-slot reveal">
-                <div class="skill-card glass">
-                  <svg class="skill-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+                <div class="skill-card box">
+                  <span class="num-tag">01</span>
                   <h3>Desarrollo web</h3>
-                  <p>Sitios y landing pages rápidos, responsive y optimizados para SEO.</p>
+                  <p>Sitios y landing pages rápidos, que se ven bien en el celular y aparecen en Google.</p>
                 </div>
               </div>
               <div class="service-slot reveal">
-                <div class="skill-card glass">
-                  <svg class="skill-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+                <div class="skill-card box">
+                  <span class="num-tag">02</span>
                   <h3>Software a medida</h3>
                   <p>Sistemas y herramientas internas adaptadas a cómo trabaja tu negocio.</p>
                 </div>
               </div>
               <div class="service-slot reveal">
-                <div class="skill-card glass">
-                  <svg class="skill-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
-                  <h3>E-commerce</h3>
-                  <p>Tiendas online con catálogo, pagos y gestión de pedidos.</p>
+                <div class="skill-card box">
+                  <span class="num-tag">03</span>
+                  <h3>Tiendas online</h3>
+                  <p>Catálogo, carrito y pedidos que te llegan directo al WhatsApp.</p>
                 </div>
               </div>
               <div class="service-slot reveal">
-                <div class="skill-card glass">
-                  <svg class="skill-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
-                  <h3>Aplicaciones web</h3>
-                  <p>Paneles, dashboards y plataformas completas, del frontend a la base de datos.</p>
+                <div class="skill-card box">
+                  <span class="num-tag">04</span>
+                  <h3>Paneles de administración</h3>
+                  <p>Tu panel para cargar productos, precios y stock, y ver cómo va tu negocio.</p>
                 </div>
               </div>
               <div class="service-slot reveal">
-                <div class="skill-card glass">
-                  <svg class="skill-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
-                  <h3>Diseño UI/UX</h3>
-                  <p>Interfaces claras, identidad visual y una experiencia de usuario cuidada.</p>
+                <div class="skill-card box">
+                  <span class="num-tag">05</span>
+                  <h3>Diseño de marca y pantallas</h3>
+                  <p>Pantallas claras, identidad visual y una experiencia cuidada para tus clientes.</p>
                 </div>
               </div>
               <div class="service-slot reveal">
-                <div class="skill-card glass">
-                  <svg class="skill-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
-                  <h3>Automatización e integraciones</h3>
-                  <p>APIs, bots y procesos automáticos que le ahorran horas a tu equipo.</p>
+                <div class="skill-card box">
+                  <span class="num-tag">06</span>
+                  <h3>Automatización</h3>
+                  <p>Bots y procesos automáticos que le ahorran horas a tu equipo.</p>
                 </div>
               </div>
             </div>
@@ -217,54 +209,61 @@
     </section>
 
     <section id="proyectos" class="section container">
-      <h2 class="section-title chrome-text reveal">Proyectos</h2>
+      <p class="eyebrow reveal">Proyectos</p>
+      <h2 class="section-title reveal"><span>Hechos</span> <span class="gr">por nosotros.</span></h2>
       <p class="section-sub reveal">Algunos de los proyectos que desarrollamos para nuestros clientes.</p>
       <!-- Cinta infinita: dos copias idénticas; la segunda es solo visual (ni lectores de pantalla ni tabulación). -->
       <div class="carousel carousel-projects reveal" role="region" aria-roledescription="carrusel" aria-label="Proyectos">
         <div class="carousel-track">
           <div class="carousel-group">
-            <a href="https://www.renovaparaguay.com/" target="_blank" rel="noopener" class="project-card glass">
+            <a href="https://www.renovaparaguay.com/" target="_blank" rel="noopener" class="project-card box">
               <div class="project-body">
                 <h3>RENOVA Constructora</h3>
                 <p>Sitio institucional para una constructora de viviendas personalizadas: presentación de servicios, proceso de obra y proyectos.</p>
                 <div class="tags"><span>Sitio web</span><span>Construcción</span><span>Responsive</span></div>
+                <span class="project-go">Ver el proyecto ↗</span>
               </div>
             </a>
-            <a href="https://trama-tienda.vercel.app/" target="_blank" rel="noopener" class="project-card glass">
+            <a href="https://trama-tienda.vercel.app/" target="_blank" rel="noopener" class="project-card box">
               <div class="project-body">
                 <h3>Solar Guaraní</h3>
                 <p>Tienda online de artesanía textil paraguaya hecha a mano, con catálogo de productos y carrito de compras.</p>
                 <div class="tags"><span>E-commerce</span><span>Moda</span><span>Next.js</span></div>
+                <span class="project-go">Ver el proyecto ↗</span>
               </div>
             </a>
-            <a href="https://www.jakay-u.com/" target="_blank" rel="noopener" class="project-card glass">
+            <a href="https://www.jakay-u.com/" target="_blank" rel="noopener" class="project-card box">
               <div class="project-body">
                 <h3>JAKAY'U</h3>
                 <p>Tienda online de mates artesanales y accesorios, con catálogo por categorías y envíos a todo el país.</p>
                 <div class="tags"><span>E-commerce</span><span>Catálogo</span><span>Next.js</span></div>
+                <span class="project-go">Ver el proyecto ↗</span>
               </div>
             </a>
           </div>
           <div class="carousel-group" aria-hidden="true" inert>
-            <a href="https://www.renovaparaguay.com/" target="_blank" rel="noopener" class="project-card glass">
+            <a href="https://www.renovaparaguay.com/" target="_blank" rel="noopener" class="project-card box">
               <div class="project-body">
                 <h3>RENOVA Constructora</h3>
                 <p>Sitio institucional para una constructora de viviendas personalizadas: presentación de servicios, proceso de obra y proyectos.</p>
                 <div class="tags"><span>Sitio web</span><span>Construcción</span><span>Responsive</span></div>
+                <span class="project-go">Ver el proyecto ↗</span>
               </div>
             </a>
-            <a href="https://trama-tienda.vercel.app/" target="_blank" rel="noopener" class="project-card glass">
+            <a href="https://trama-tienda.vercel.app/" target="_blank" rel="noopener" class="project-card box">
               <div class="project-body">
                 <h3>Solar Guaraní</h3>
                 <p>Tienda online de artesanía textil paraguaya hecha a mano, con catálogo de productos y carrito de compras.</p>
                 <div class="tags"><span>E-commerce</span><span>Moda</span><span>Next.js</span></div>
+                <span class="project-go">Ver el proyecto ↗</span>
               </div>
             </a>
-            <a href="https://www.jakay-u.com/" target="_blank" rel="noopener" class="project-card glass">
+            <a href="https://www.jakay-u.com/" target="_blank" rel="noopener" class="project-card box">
               <div class="project-body">
                 <h3>JAKAY'U</h3>
                 <p>Tienda online de mates artesanales y accesorios, con catálogo por categorías y envíos a todo el país.</p>
                 <div class="tags"><span>E-commerce</span><span>Catálogo</span><span>Next.js</span></div>
+                <span class="project-go">Ver el proyecto ↗</span>
               </div>
             </a>
           </div>
@@ -273,94 +272,109 @@
     </section>
 
     <section id="precios" class="section container">
-      <h2 class="section-title chrome-text reveal">Precios</h2>
+      <p class="eyebrow reveal">Precios</p>
+      <h2 class="section-title reveal"><span>Precios claros,</span> <span class="gr">a la vista.</span></h2>
       <p class="section-sub reveal">Un pago único de setup y una cuota mensual fija. Todo incluido, sin sorpresas.</p>
       <div class="pricing-grid reveal">
-        <article class="plan-card glass">
-          <h3 class="chrome-text">Básico</h3>
+        <article class="plan-card box">
+          <h3>Básico</h3>
           <dl class="plan-price">
             <div><dt>Setup</dt><dd><span class="price-cur">Gs.</span> 350.000</dd></div>
             <div><dt>Mensual</dt><dd><span class="price-cur">Gs.</span> 149.000<span class="price-per">/mes</span></dd></div>
           </dl>
           <p class="plan-desc">Todo lo necesario para tener presencia online profesional desde el primer día.</p>
           <ul class="plan-features">
-            <li><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>Landing page (sitio de una sola página)</li>
-            <li><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>Dominio incluido</li>
-            <li><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>Formulario de contacto</li>
-            <li><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>Diseño adaptado a tu marca</li>
-            <li><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>Soporte y cambios de contenido</li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Landing page (sitio de una sola página)</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Dominio incluido</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Formulario de contacto</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Diseño adaptado a tu marca</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Soporte y cambios de contenido</span></li>
           </ul>
-          <a href="planes.html#basico" class="btn btn-ghost chrome-edge">Elegir Básico</a>
+          <a href="planes.html#basico" class="btn btn-ghost">Elegir Básico</a>
         </article>
-        <article class="plan-card glass is-featured">
-          <p class="plan-badge">✦ Recomendado</p>
-          <h3 class="chrome-text">Standard</h3>
+        <article class="plan-card box is-featured">
+          <p class="plan-badge">Recomendado</p>
+          <h3>Standard</h3>
           <dl class="plan-price">
             <div><dt>Setup</dt><dd><span class="price-cur">Gs.</span> 700.000</dd></div>
             <div><dt>Mensual</dt><dd><span class="price-cur">Gs.</span> 249.000<span class="price-per">/mes</span></dd></div>
           </dl>
-          <p class="plan-desc">Control total de tu presencia digital, con analítica y soporte especializado.</p>
+          <p class="plan-desc">Control total de tu presencia digital, con métricas y soporte especializado.</p>
           <ul class="plan-features">
-            <li><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg><strong>Todo lo incluido en Básico</strong></li>
-            <li><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>Sitio multipágina</li>
-            <li><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>Google Analytics y Search Console</li>
-            <li><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>Panel para editar textos e imágenes sin código</li>
-            <li><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>SEO técnico y velocidad optimizada</li>
-            <li><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>Soporte prioritario</li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span><strong>Todo lo incluido en Básico</strong></span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Sitio multipágina</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Google Analytics y Search Console</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Panel para editar textos e imágenes sin código</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Optimizado para Google y carga rápida</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Soporte prioritario</span></li>
           </ul>
-          <a href="standard.html" class="btn btn-chrome">Elegir Standard</a>
+          <a href="standard.html" class="btn btn-brasa">Elegir Standard</a>
         </article>
-        <article class="plan-card glass">
-          <h3 class="chrome-text">Business</h3>
+        <article class="plan-card box">
+          <h3>Business</h3>
           <dl class="plan-price">
             <div><dt>Setup</dt><dd>A medida</dd></div>
             <div><dt>Mensual</dt><dd>A medida</dd></div>
           </dl>
-          <p class="plan-desc">Productos digitales complejos, pensados para escalar e integrarse con tu negocio.</p>
+          <p class="plan-desc">Productos digitales completos, pensados para crecer y conectarse con tu negocio.</p>
           <ul class="plan-features">
-            <li><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>E-commerce, reservas y portales</li>
-            <li><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>Integraciones con CRM y automatizaciones</li>
-            <li><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>SEO avanzado</li>
-            <li><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>Soporte prioritario</li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Tiendas online, reservas y portales</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Conexión con tus sistemas y automatizaciones</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Posicionamiento avanzado en Google</span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Soporte prioritario</span></li>
           </ul>
-          <a href="planes.html#business" class="btn btn-ghost chrome-edge">Pedir cotización</a>
+          <a href="planes.html#business" class="btn btn-ghost">Pedir cotización</a>
         </article>
       </div>
     </section>
 
     <section id="contacto" class="section container">
-      <h2 class="section-title chrome-text reveal">Contacto</h2>
-      <p class="section-sub reveal">¿Tenés un proyecto en mente? Contanos tu idea y te respondemos a la brevedad.</p>
-      <form class="contact-form glass reveal" id="contactForm">
-        <div class="form-row">
-          <label for="name">Nombre</label>
-          <input type="text" id="name" name="name" required />
+      <p class="eyebrow reveal">Contacto</p>
+      <h2 class="section-title reveal"><span>¿Tenés un proyecto?</span> <span class="gr">Contanos tu idea.</span></h2>
+      <p class="section-sub reveal">Te respondemos a la brevedad, por WhatsApp.</p>
+      <div class="contact-grid">
+        <form class="contact-form box reveal" id="contactForm">
+          <div class="form-row">
+            <label for="name">Nombre</label>
+            <input type="text" id="name" name="name" autocomplete="name" required />
+          </div>
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required />
+          </div>
+          <div class="form-row">
+            <label for="message">Mensaje</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-brasa">Enviar mensaje</button>
+          <p class="form-note">Se abrirá WhatsApp para enviar el mensaje.</p>
+        </form>
+        <div class="contact-side reveal">
+          <ul class="list box">
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Charlamos lo que necesitás<small>Sin costo y sin compromiso.</small></span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Te pasamos el precio claro<small>En guaraníes, setup y cuota mensual.</small></span></li>
+            <li><span class="chk"><svg aria-hidden="true"><use href="#check"/></svg></span><span>Lo armamos y lo lanzamos<small>Y los cambios los hacemos nosotros.</small></span></li>
+          </ul>
+          <a class="cta-bar" href="https://wa.me/595991230966" data-wa="Hola, quiero mi web." target="_blank" rel="noopener">
+            <div><strong>Pedí la tuya hoy</strong><span>WhatsApp 0991 230 966</span></div>
+            <i class="arw"><svg aria-hidden="true"><use href="#arrow"/></svg></i>
+          </a>
         </div>
-        <div class="form-row">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" required />
-        </div>
-        <div class="form-row">
-          <label for="message">Mensaje</label>
-          <textarea id="message" name="message" rows="5" required></textarea>
-        </div>
-        <button type="submit" class="btn btn-chrome">Enviar mensaje</button>
-        <p class="form-note">Se abrirá WhatsApp para enviar el mensaje.</p>
-      </form>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="year"></span> <span class="logo-sm chrome-text">Main Technologies</span> ✦ Todos los derechos reservados.</p>
+      <a href="index.html" class="footer-logo"><img src="assets/brand/logo-para-fondo-oscuro.svg" alt="Main Technologies" width="150" height="60"></a>
+      <p>&copy; <span id="year"></span> Main Technologies · Todos los derechos reservados</p>
       <div class="socials">
         <a href="https://github.com/petersxx" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
   </footer>
 
-  <script src="js/common.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/chrome.js"></script>
+  <script src="js/common.js?v=2"></script>
+  <script src="js/main.js?v=2"></script>
 </body>
 </html>

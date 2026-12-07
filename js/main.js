@@ -1,4 +1,4 @@
-// Solo la página principal: menú activo, escenarios del hero y Servicios, y formulario.
+// Solo la página principal: menú activo, escenario de Servicios y formulario.
 const sections = document.querySelectorAll("main section[id]");
 const linkById = {};
 navLinks.querySelectorAll("a").forEach((a) => {
@@ -21,149 +21,18 @@ if (hasIO) {
   sections.forEach((s) => activeObserver.observe(s));
 }
 
-// Hero: escenario de scroll. El CD gira sobre su eje (y va cambiando de cuadro como
-// una moneda) mientras crece desde su lugar del hero hasta ocupar toda la pantalla.
-// Cuando termina el escenario, la caja se despega y entra el resto de la información.
-const heroStage = document.querySelector(".hero-stage");
-const heroSticky = document.querySelector(".hero-sticky");
-const heroText = document.querySelector(".hero-text");
-const heroVisual = document.querySelector(".hero-visual");
-const cdStage = heroVisual.querySelector(".cd-stage");
-const cdFrames = heroVisual.querySelectorAll(".cd-frames img");
-const cdReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-// Sin movimiento no se montan los escenarios: el hero y Servicios son secciones normales.
-const stagesOn = () => !cdReduceMotion;
-// En mobile las tarjetas de Servicios quedan estáticas (mismo corte que css/styles.css).
-const mobileQuery = window.matchMedia("(max-width: 720px)");
-// Fracción de cada tramo que dura el cambio de cuadro; el resto el cuadro queda quieto.
-const CD_FLIP = 0.6;
-// Qué tan rápido la animación alcanza al scroll (más bajo = más inercia).
-const CD_EASE = 0.12;
-// Grados que gira el CD sobre su propio eje en todo el recorrido.
-const CD_SPIN = 540;
-// Tramo final del escenario en el que el CD ya llena la pantalla y se queda quieto.
-const CD_HOLD = 0.18;
-// Recorte de .cd-stage dentro de .hero-visual (inset: 6%).
-const CD_INSET = 0.88;
-let cdScrollStart = 0;
-let cdScrollEnd = 1;
-let cdPos = null;
-let cdRaf = null;
-
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const smoothstep = (a, b, v) => {
   const t = clamp01((v - a) / (b - a));
   return t * t * (3 - 2 * t);
 };
+// Sin movimiento no se monta el escenario: Servicios es una sección normal.
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const stagesOn = () => !reduceMotion;
+// En mobile las tarjetas de Servicios quedan estáticas (mismo corte que css/styles.css).
+const mobileQuery = window.matchMedia("(max-width: 720px)");
 
-// Progreso del escenario: 0 = CD en su sitio del hero, 1 = CD llenando la pantalla.
-function cdTarget() {
-  return clamp01((window.scrollY - cdScrollStart) / cdScrollEnd);
-}
-
-function renderCd(p) {
-  // Giro tipo moneda: la foto actual rota hasta quedar de canto (90°) y en ese instante
-  // la reemplaza la siguiente, que completa el giro desde -90° hasta quedar de frente.
-  // Encima, todo el CD gira sobre su propio eje a medida que crece.
-  const last = cdFrames.length - 1;
-  const pos = p * last;
-  const seg = Math.min(last - 1, Math.floor(pos));
-  const angle = 180 * smoothstep((1 - CD_FLIP) / 2, (1 + CD_FLIP) / 2, pos - seg);
-  const showing = angle < 90 ? seg : seg + 1;
-  const spin = (CD_SPIN * p).toFixed(2);
-  cdFrames.forEach((img, i) => {
-    img.style.opacity = i === showing ? 1 : 0;
-    if (i !== showing) return;
-    const turn = i === seg ? angle : angle - 180;
-    img.style.transform = `perspective(1400px) rotateY(${turn.toFixed(2)}deg) rotate(${spin}deg)`;
-  });
-
-  // Crecimiento: el CD se va corriendo al centro de la pantalla y escala hasta llenarla.
-  const rect = heroVisual.getBoundingClientRect();
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-  const natural = rect.width * CD_INSET;
-  const scaleMax = natural > 0 ? Math.max(vw, vh) / natural : 1;
-  const scale = 1 + (scaleMax - 1) * p;
-  const dx = vw / 2 - (rect.left + rect.width / 2);
-  const dy = vh / 2 - (rect.top + rect.height / 2);
-  cdStage.style.setProperty("--cd-x", `${(dx * p).toFixed(1)}px`);
-  cdStage.style.setProperty("--cd-y", `${(dy * p).toFixed(1)}px`);
-  cdStage.style.setProperty("--cd-scale", scale.toFixed(4));
-  cdStage.style.setProperty("--cd-bob", `${(14 / scale).toFixed(2)}px`);
-
-  // El texto, el halo y los destellos se apagan mientras el CD toma la pantalla.
-  const fade = 1 - smoothstep(0.02, 0.4, p);
-  heroVisual.style.setProperty("--cd-aux", fade.toFixed(3));
-  if (p < 0.001) {
-    // Sin scroll dejamos que mande el CSS (así la entrada .reveal se ve completa).
-    heroText.style.removeProperty("opacity");
-    heroText.style.removeProperty("transform");
-    heroText.style.removeProperty("transition");
-  } else {
-    heroText.style.transition = "none";
-    heroText.style.opacity = fade.toFixed(3);
-    heroText.style.transform = `translateY(${(-60 * p).toFixed(1)}px) scale(${(1 - 0.08 * p).toFixed(3)})`;
-  }
-}
-
-// Deja el CD quieto en su primer cuadro y le devuelve el control al CSS.
-function resetCd() {
-  if (cdRaf !== null) cancelAnimationFrame(cdRaf);
-  cdRaf = null;
-  cdPos = null;
-  cdFrames.forEach((img, i) => {
-    img.style.opacity = i === 0 ? 1 : 0;
-    img.style.removeProperty("transform");
-  });
-  ["--cd-x", "--cd-y", "--cd-scale", "--cd-bob"].forEach((v) => cdStage.style.removeProperty(v));
-  heroVisual.style.removeProperty("--cd-aux");
-  ["opacity", "transform", "transition"].forEach((v) => heroText.style.removeProperty(v));
-}
-
-function stepCd() {
-  const target = cdTarget();
-  cdPos += (target - cdPos) * CD_EASE;
-  if (Math.abs(target - cdPos) < 0.0005) {
-    cdPos = target;
-    cdRaf = null;
-  } else {
-    cdRaf = requestAnimationFrame(stepCd);
-  }
-  renderCd(cdPos);
-}
-
-function measureCd() {
-  // El escenario se mete debajo del header: --hdr (su alto real) lo mide common.js.
-  measureHeader();
-  if (!stagesOn()) {
-    // Sin escenario (sin movimiento) el CD se queda quieto en su primer cuadro.
-    resetCd();
-    return;
-  }
-  cdScrollStart = heroStage.getBoundingClientRect().top + window.scrollY;
-  // Recorrido útil: el alto del escenario menos la pantalla fija, dejando un tramo
-  // final (CD_HOLD) en el que el CD ya está a pantalla completa.
-  const travel = heroStage.offsetHeight - heroSticky.offsetHeight;
-  cdScrollEnd = Math.max(1, travel * (1 - CD_HOLD));
-  if (cdPos === null) {
-    cdPos = cdTarget();
-    renderCd(cdPos);
-  } else {
-    requestCd();
-  }
-}
-
-function requestCd() {
-  if (cdPos !== null && cdRaf === null) cdRaf = requestAnimationFrame(stepCd);
-}
-
-window.addEventListener("scroll", requestCd, { passive: true });
-window.addEventListener("resize", measureCd);
-window.addEventListener("load", measureCd);
-measureCd();
-
-// Servicios: mismo recurso que el hero. La rejilla queda pegada a la pantalla mientras
+// Servicios: escenario de scroll. La rejilla queda pegada a la pantalla mientras
 // se recorre un tramo largo, y cuanto más se baja, más tarjetas aparecen (una por una).
 // Si la rejilla no entra entera (mobile), además se desliza dentro de su ventana para
 // que la tarjeta que está entrando quede centrada.

@@ -1,34 +1,10 @@
-// Lo que comparten todas las páginas: tema, menú, apariciones con el scroll y el año del footer.
+// Lo que comparten todas las páginas: menú, apariciones con el scroll y el año del footer.
 // Número de WhatsApp que recibe los mensajes del formulario (con código de país, sin + ni espacios).
 const WHATSAPP_NUMBER = "595991230966";
 
 const root = document.documentElement;
-const themeToggle = document.getElementById("themeToggle");
 const navToggle = document.getElementById("navToggle");
 const navLinks = document.getElementById("navLinks");
-
-function applyTheme(theme) {
-  root.setAttribute("data-theme", theme);
-  themeToggle.setAttribute("aria-label", theme === "dark" ? "Cambiar a ice chrome" : "Cambiar a black chrome");
-}
-
-function getStoredTheme() {
-  try {
-    return localStorage.getItem("theme");
-  } catch (e) {
-    return null;
-  }
-}
-
-applyTheme(getStoredTheme() || "dark");
-
-themeToggle.addEventListener("click", () => {
-  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  applyTheme(next);
-  try {
-    localStorage.setItem("theme", next);
-  } catch (e) {}
-});
 
 navToggle.addEventListener("click", () => {
   const open = navLinks.classList.toggle("open");
@@ -68,6 +44,11 @@ document.querySelectorAll(".reveal").forEach((el) => (hasIO ? revealObserver.obs
 window.revealReady = true;
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// Links directos a WhatsApp (barra de llamada): el número sale de WHATSAPP_NUMBER.
+document.querySelectorAll("[data-wa]").forEach((a) => {
+  a.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(a.dataset.wa)}`;
+});
 
 // Alto real del header (cinta + navbar): el CSS lo usa para no tapar contenido.
 const siteHeader = document.querySelector(".site-header");
