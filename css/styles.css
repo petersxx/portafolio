@@ -900,7 +900,6 @@ a.cta-bar:hover { transform: translateY(-3px); }
 }
 /* Logo completo: mínimo 120px de ancho (manual). */
 .footer-logo img { display: block; width: 150px; height: auto; }
-.socials a:hover { color: var(--peach); }
 
 /* Reveal */
 .js .reveal {
