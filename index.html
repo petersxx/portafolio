@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=6" />
+  <link rel="stylesheet" href="css/styles.css?v=7" />
   <!-- Marca que hay JS, lo único que habilita a esconder los elementos .reveal hasta que
        entran en pantalla. Si js/common.js no llega a arrancar, a los 3 s se quita la marca
        y el contenido se ve igual. Sintaxis ES5 a propósito. -->
@@ -36,8 +36,12 @@
     (function () {
       var root = document.documentElement;
       root.className += " js";
+      // Entrada animada del título (js/intro.js): se esconde el hero hasta que arranca.
+      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!still && !location.hash) root.className += " intro-wait intro-run";
       setTimeout(function () {
         if (!window.revealReady) root.className = root.className.replace(/(^|\s)js(\s|$)/, " ");
+        root.className = root.className.replace(/(^|\s)intro-wait(\s|$)/, " ");
       }, 3000);
     })();
   </script>
@@ -73,9 +77,9 @@
   <main>
     <section id="inicio" class="section hero-section">
       <div class="hero container">
-        <div class="hero-text reveal">
+        <div class="hero-text">
           <p class="pill"><i></i>Webs para negocios de Paraguay</p>
-          <h1><span>Construimos tu software</span> <span class="gr">a medida.</span></h1>
+          <h1 aria-label="Construimos tu software a medida."><span aria-hidden="true"><span class="intro-word">Construimos</span> <span class="intro-word">tu</span> <span class="intro-word">software</span></span> <span class="gr" aria-hidden="true"><span class="intro-word">a</span> <span class="intro-word">medida.</span></span></h1>
           <p class="hero-sub">
             Somos Main Technologies, una empresa de desarrollo de software. Diseñamos y construimos
             páginas web, tiendas online, paneles y sistemas a medida. Nosotros lo armamos, vos vendés.
@@ -86,7 +90,7 @@
           </div>
         </div>
 
-        <div class="hero-visual reveal">
+        <div class="hero-visual">
           <div class="box hero-list">
             <span class="k">Todo incluido</span>
             <ul class="list" style="margin-top:16px">
@@ -418,5 +422,6 @@
 
   <script src="js/common.js?v=3"></script>
   <script src="js/main.js?v=3"></script>
+  <script src="js/intro.js?v=1"></script>
 </body>
 </html>

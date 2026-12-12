@@ -1132,3 +1132,10 @@ a.cta-bar:hover { transform: translateY(-3px); }
 }
 
 .ms-home .section-title { font-size: clamp(2rem, 4.2vw, 3rem); }
+
+/* Entrada animada del título del inicio (js/intro.js). */
+.hero h1 .intro-word { display: inline-block; white-space: nowrap; }
+.intro-wait .hero-text,
+.intro-wait .hero-visual,
+.intro-wait .site-header { opacity: 0; }
+.intro-run .hero h1 { will-change: transform, filter; }
